@@ -18,13 +18,17 @@ Todos los archivos tocados llevan un comentario `// regalo-donato:` en la primer
   puntito arriba y la Ñ con una rayita.
 - **Página nueva CUMPLE** (la que aparece al arrancar, segunda en el anillo después del reloj): torta con velas que
   titilan, `¡FELIZ CUMPLE, DONATO!` entre el 10 y el 31/12, nivel (edad) y **días de partida**, barra de «XP» hasta el
-  próximo cumple, y **mensajes de la familia** que rotan cada 8 s (un toque pasa al siguiente). **Mantener apretado** tira
-  confeti y dice `¡SALTO DE FE!`. El 10/12 alterna con `LOGRO DESBLOQUEADO: NIVEL 20`. Sin hora válida (sin Wi-Fi y
-  sin RTC) se oculta lo que depende de la fecha.
-  Los textos y la fecha están en un solo archivo: [`firmware/src/boards/touch349/gadget/Donato.h`](firmware/src/boards/touch349/gadget/Donato.h).
+  próximo cumple, y un **fondo propio para cada estilo** (VFD, C64, Amiga, 2600) dibujado con rectángulos, sin assets.
+  **Mantener apretado** tira confeti y dice `¡SALTO DE FE!`. El 10/12 alterna con `LOGRO DESBLOQUEADO!`.
+  La edad sale de la fecha local del equipo (NTP/RTC en UTC−3) y **sube sola** cada 10/12. **Sin hora válida** (sin Wi-Fi
+  y con el RTC en 2000 o 1970) no muestra números falsos: muestra `--`.
+  El nombre y la fecha de nacimiento están en [`Donato.h`](firmware/src/boards/touch349/gadget/Donato.h) y la cuenta en
+  [`CumpleCalc.h`](firmware/src/boards/touch349/gadget/CumpleCalc.h) (se prueba en la PC con `tools/test-cumple.sh`).
 - **Valores por defecto para Argentina:** ciudad Buenos Aires (solo para clima y zona horaria), UTC−3, nombre del equipo
   `donato` (`donato.local`), red de configuración `Donato-Setup-XXXX`.
-- **Acerca de** con la atribución, y el aviso diario de versión nueva consulta
+- **Ajustes → Acerca de** (2 pantallas): la página de actualización y el repositorio público
+  (`francodealesandro/ESP32-S3-Touch-LCD-3.49-V2`) con el crédito a phosphor (`github.com/melihkoray/phosphor`). Todas las
+  pantallas de ajustes muestran `< DESLIZA: VOLVER`. El aviso diario de versión nueva consulta
   `https://esp.fdealesandro.com.ar/donato/base/manifest.json` (un GET por día; no se manda nada más).
 - La página web de ajustes (`donato.local/settings`) está en español.
 - Lo demás (reloj, clima, radio, temporizador, escenas, herramientas, juegos) es phosphor tal cual.
@@ -43,6 +47,10 @@ de datos):
 La instalación es **por partes** y por defecto **no borra** la memoria: se conservan las redes Wi-Fi y los ajustes
 (Custom y original comparten la misma tabla de particiones). La casilla «Borrar dispositivo» del instalador sí borra todo.
 
+## Repositorio
+
+https://github.com/francodealesandro/ESP32-S3-Touch-LCD-3.49-V2 (público).
+
 ## Compilar (para quien quiera tocar el código)
 
 phosphor es un proyecto de Arduino (no ESP-IDF puro). Hace falta `arduino-cli` con el core `esp32:esp32@3.3.12` y las
@@ -51,6 +59,7 @@ librerías `U8g2@2.36.18`, `WiFiManager@2.0.17`, `SensorLib@0.3.1` (el resto va 
 ```bash
 tools/build-donato.sh v1.0.0        # compila y deja las partes de flash en build/out/ (con SHA256SUMS.txt)
 tools/build-site-donato.sh v1.0.0 <carpeta-con-el-release-de-phosphor-v2.0.3>   # arma web/donato/ (sitio estático)
+tools/test-cumple.sh              # pruebas en la PC: cuenta de edad/días, contraste WCAG por estilo y capturas (docs/capturas/)
 ```
 
 `web/donato/` es el sitio estático: `base/` (Custom, esta versión; la carpeta conserva el nombre `base` en la URL), `original/` (release oficial verificado con su

@@ -141,7 +141,7 @@ static const Hint HINTS[] = {
   { Mode::Lava, "LAVA LAMP: TAP, NEW COLORS", "LAVA: TOCA, NUEVOS COLORES" },
   { Mode::Tools, "TOOLS: TAP A TILE TO OPEN IT", "HERRAMIENTAS: TOCA UN MOSAICO" },
   { Mode::Play, "PLAY: TAP A TILE TO OPEN IT", "JUEGOS: TOCA UN MOSAICO" },
-  { Mode::Cumple, "TAP: NEXT MESSAGE", "TOCA: OTRO MENSAJE" },
+  { Mode::Cumple, "HOLD: CONFETTI", "MANTENE: CONFETI" },
   { Mode::Settings, "SWIPE UP/DOWN: PICK AN ITEM", "DESLIZA ARRIBA/ABAJO: ELEGIR" },
 };
 static uint32_t hints_seen = 0;
@@ -1117,7 +1117,7 @@ void Gadget_Render(const DateTime &now)
   switch (state.mode) {
     case Mode::Clock: drawClock(now); break;
     case Mode::Radio: drawRadio(now); break;
-    case Mode::Cumple: Cumple_Draw(now); break;
+    case Mode::Cumple: Cumple_Draw(now.year, now.month, now.day, (int)theme::current(), millis()); break;
     case Mode::Weather: drawWeather(); break;
     case Mode::Timer: drawTimer(); break;
     case Mode::Aquarium: {
@@ -1169,7 +1169,7 @@ static uint32_t frameMsBase(Mode m)
   switch (m) {
     case Mode::Clock: return theme::current() == theme::C64 ? 50 : ringing ? 150 : 500;
     case Mode::Radio: return 50;
-    case Mode::Cumple: return Cumple_Busy() ? 50 : 100;
+    case Mode::Cumple: return Cumple_Busy(millis()) ? 50 : 100;
     case Mode::Weather: return 60;
     case Mode::Aquarium: return 50;
     case Mode::Snow:
@@ -1340,7 +1340,7 @@ void Gadget_Gesture(Gesture g, int x, int y)
       } else if (state.mode == Mode::Wave) {
         Wave_Hold();
       } else if (state.mode == Mode::Cumple) {
-        Cumple_Hold();
+        Cumple_Hold(millis());
       } else if (state.mode == Mode::Radio) {
         RadioFace_Hold(x, y);
       } else if (state.mode == Mode::Settings) {
@@ -1351,7 +1351,6 @@ void Gadget_Gesture(Gesture g, int x, int y)
       switch (state.mode) {
         case Mode::Clock: tapClock(x, y); break;
         case Mode::Radio: tapRadio(x, y); break;
-        case Mode::Cumple: Cumple_Tap(); break;
         case Mode::Weather:  // the next days for 12 s; a second tap goes back
           forecast_until = forecast_until && (int32_t)(millis() - forecast_until) < 0 ? 0 : millis() + 12000;
           break;

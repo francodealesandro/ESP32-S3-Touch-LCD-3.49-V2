@@ -56,24 +56,13 @@ Pantalla 640x172, usando el kit `vfd::` (así sale en los 4 looks: VFD, C64, Ami
 - Línea 1: del 10/12 al 31/12 dice `¡FELIZ CUMPLE, DONATO!`; el resto del año `DONATO · NIVEL 20`.
   El 10/12 (todo el día) además banner `LOGRO DESBLOQUEADO: NIVEL <edad>`.
 - Línea 2: `NIVEL <edad> · <días vivido> DÍAS DE PARTIDA` (edad y días desde 10/12/2006, con la hora local ART).
-- Línea 3: mensaje de la familia que rota cada 8 s (tap = siguiente). Si no entra, scroll horizontal o 2 líneas chicas.
+- (Quitado a pedido de Franco: ya no hay mensajes de la familia; los nombres no están en el binario.)
 - Línea 4: barra de "XP" = días desde el último cumple / días del año, y `FALTAN N DÍAS PARA EL NIVEL <edad+1>`.
 - Mantener apretado: lluvia de confeti en pixeles 3 s y texto `¡SALTO DE FE!` (guiño a Assassin's Creed, sin logos ni arte).
 - Sin hora válida (sin Wi-Fi y RTC vacío): ocultar líneas 2 y 4, dejar saludo y mensajes.
 - Todo el texto y los mensajes en `firmware/src/boards/touch349/gadget/Donato.h` (un solo archivo para editar).
 
-### 3. Mensajes de la familia (BORRADOR: Franco tiene que aprobarlos o cambiarlos)
-Los escribió la IA; van firmados solo con el nombre. Nada de datos personales más allá de los nombres del brief.
-1. ROSELLA: ¡Feliz cumple, hermano! Que el nivel 20 venga con todos los logros.
-2. MAMÁ: ¡Feliz cumple, Donato! Te queremos mucho.
-3. PAPÁ: ¡Feliz cumple! A seguir sumando XP.
-4. KEVIN: ¡Feliz cumple, primo! Partida nueva, nivel 20.
-5. FRANCO: Este aparatito es tuyo: cambialo, rompelo, y si algo sale mal, volvé a Custom.
-6. JULIETA: ¡Feliz cumple, Dona! Que sea un año épico.
-7. MELINA: ¡Feliz cumple! Que tengas un gran año.
-8. DANIEL: ¡Feliz cumple! 100% de sincronización este año.
-9. NATY: ¡Feliz cumple, primo! Te quiero mucho.
-10. LA FAMILIA: 20 años. Nada es verdad, todo está permitido... menos olvidarse de festejar.
+### 3. (Mensajes de la familia: eliminados a pedido de Franco el 12/12; no hay nombres de familiares en el binario.)
 
 ### 4. Ajustes por defecto para Argentina
 Idioma español, ciudad Buenos Aires (solo para clima y zona horaria; no es la dirección de nadie), zona
@@ -128,4 +117,4 @@ web/_headers                          CSP estricta como docs/SITIO.md de esp32-s
 ## Pendiente / sin probar
 - **Nada se probó en la placa ni en un navegador real.** No hay simulación visual de la página CUMPLE: el layout está calculado a mano (ver `Cumple.cpp`); puede necesitar ajustes de posición al verla.
 - Primer flasheo: solo Franco, con respaldo `read_flash` previo.
-- Fase 2: OTA firmada por Wi-Fi, radios argentinas verificadas, portal de Wi-Fi traducido, mensajes de la familia (borrador de la IA: Franco los aprueba o cambia en `Donato.h`).
+- Fase 2: OTA firmada por Wi-Fi, radios argentinas verificadas, portal de Wi-Fi traducido

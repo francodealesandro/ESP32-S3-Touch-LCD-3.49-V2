@@ -71,6 +71,7 @@ button.warn:hover { border-color: var(--hot); color: var(--hot); }
 </head>
 <body>
 <main>
+  <p><a id="t-back" href="/">← Back</a></p>
   <h1 id="t-title">Settings</h1>
   <p class="sub" id="t-sub">Changes take effect on the device when you press Save.</p>
 
@@ -153,6 +154,7 @@ const $ = s => document.querySelector(s);
 let S = { city: '', lat: 0, lon: 0, lang: 'es', h24: '1', unit: 'c', night: '0', hide: '', focus: 25, short: 5, long: 15, groups: [], stations: [] };
 
 const ES = {
+  't-back': '← Volver',
   't-title': 'Ajustes', 't-sub': 'Al tocar Guardar, el cambio se aplica enseguida en el equipo.', 't-loc': 'Ubicación', 't-now': 'Clima y hora:',
   't-disp': 'Pantalla', 't-lang': 'Idioma', 't-clock': 'Reloj', 't-unit': 'Temperatura', 't-night': 'Modo noche (pantalla al 15%)', 't-pages': 'Páginas', 't-pages-hint': 'Las páginas por las que deslizás en el equipo. Destildá las que no quieras; el reloj y esta página de ajustes siempre quedan.', 't-pomo': 'Temporizador de enfoque (minutos)', 't-focus': 'Enfoque',
   't-short': 'Descanso corto', 't-long': 'Descanso largo', 't-radio': 'Radio',

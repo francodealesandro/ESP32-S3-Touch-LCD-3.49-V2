@@ -131,6 +131,7 @@ static Preferences prefs;
 static bool prefs_open = false;
 static int sel = 0;       // selected item
 static int help_page = 0;
+static int about_page = 0;  // regalo-donato: Acerca de tiene 2 pantallas (actualizar / repositorio y créditos)
 static int page_sel = 1;  // PAGES item: the page the arrows picked (index in Gadget_Page*, 0 = the clock)
 static int cycle_min = -1;  // -1 = not read yet
 static int xmas = -1;       // holidays: 0 = by the date, 1 = always, 2 = never; -1 = not read yet
@@ -332,6 +333,7 @@ static void change(int dir)
     case NIGHT: apply((String("night=") + (settings::nightMode() + dir + settings::NIGHT_MODES) % settings::NIGHT_MODES + "\n").c_str()); break;
     case PAGES: page_sel = (page_sel + dir + Gadget_PageCount()) % Gadget_PageCount(); break;
     case HELP: help_page = (help_page + dir + HELP_COUNT) % HELP_COUNT; break;
+    case ABOUT: about_page = (about_page + dir + 2) % 2; break;
     default: return;
   }
 }
@@ -502,20 +504,23 @@ void SettingsUi_Draw()
     const char *p[4] = { l[0].c_str(), l[1].c_str(), l[2].c_str(), l[3].c_str() };
     drawLines(up ? L("SCAN FOR SETTINGS", "ESCANEA PARA AJUSTES") : L("NETWORK", "RED"), p, 4, true);
     if (up) drawQr("http://" + l[1] + "/settings");  // the IP: Android often cannot resolve .local
-  } else if (sel == ABOUT) {
-    String host = state.name + ".local/settings";
-    String news = String(L("NEW: ", "NUEVA: ")) + UpdateCheck_Newer();
-    const char *p[4] = { "REGALO PARA DONATO " FW_VERSION, L("BASED ON PHOSPHOR BY MELIH KORAY", "BASADO EN PHOSPHOR DE M. KORAY"), host.c_str(),
-                         L("GPL-3.0. ASK FRANCO FOR THE CODE", "GPL-3.0. PEDI EL CODIGO A FRANCO") };  // regalo-donato: acerca de + atribución
-    if (*UpdateCheck_Newer()) {  // a newer release is out: say so, with where to get it (the device never installs it)
-      p[1] = news.c_str();
-      p[2] = UpdateCheck_Site();
-      p[3] = host.c_str();
+  } else if (sel == ABOUT) {  // regalo-donato: actualizar (página de instalación) y repositorio, con crédito a phosphor
+    char corner[8];
+    snprintf(corner, sizeof(corner), "%d/2", about_page + 1);
+    if (about_page == 0) {
+      String ver = *UpdateCheck_Newer() ? String(L("NEW VERSION: ", "VERSION NUEVA: ")) + UpdateCheck_Newer() : String(L("INSTALLED: ", "INSTALADA: ")) + FW_VERSION;
+      const char *p[4] = { "esp.fdealesandro.com.ar/donato", ver.c_str(), L("REINSTALL FROM THAT PAGE", "REINSTALA DESDE ESA PAGINA"),
+                           L("WI-FI AND SETTINGS KEPT", "SE CONSERVAN WI-FI Y AJUSTES") };
+      drawLines(L("UPDATE", "ACTUALIZAR"), p, 4, true, corner);
+    } else {
+      const char *p[4] = { "francodealesandro/", "ESP32-S3-Touch-LCD-3.49-V2", L("BASED ON PHOSPHOR, GPL-3.0:", "BASADO EN PHOSPHOR, GPL-3.0:"),
+                           "github.com/melihkoray/phosphor" };
+      drawLines(L("GITHUB REPO", "REPOSITORIO GITHUB"), p, 4, true, corner);
     }
-    drawLines(L("ABOUT", "ACERCA DE"), p, 4, true);
   } else {
     drawValue();
   }
+  text(L("< SWIPE SIDEWAYS: BACK", "< DESLIZA: VOLVER"), PX0, 152, 2, DIM_INK);  // regalo-donato: Volver visible en todas las pantallas de ajustes
   noClip();
   if (sel == WIFI && wifiConfirming()) {
     ClockFaces_Banner(L("HOLD AGAIN: FORGET WI-FI + SETUP", "MANTENE DE NUEVO: OLVIDAR WI-FI"));
@@ -559,8 +564,8 @@ void SettingsUi_Tap(int x, int y)
     sel = listTop() + r;
     return;
   }
-  if (sel == WIFI || sel == ABOUT) return;
-  if (sel == HELP) {
+  if (sel == WIFI) return;
+  if (sel == HELP || sel == ABOUT) {
     change(x < (PX0 + PX1) / 2 ? -1 : 1);
     return;
   }
