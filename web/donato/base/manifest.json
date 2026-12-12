@@ -1,6 +1,7 @@
 {
-  "name": "Custom (de Franco para Donato)",
-  "version": "v1.0.0",
+  "name": "REGALO DE DONI · Custom v1.0.2 (bf094d1)",
+  "version": "v1.0.2",
+  "build": "bf094d1",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 0,
   "builds": [
@@ -8,23 +9,23 @@
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "v1.0.0/bootloader.bin",
+          "path": "v1.0.2/bootloader.bin",
           "offset": 0
         },
         {
-          "path": "v1.0.0/partitions.bin",
+          "path": "v1.0.2/partitions.bin",
           "offset": 32768
         },
         {
-          "path": "v1.0.0/boot_app0.bin",
+          "path": "v1.0.2/boot_app0.bin",
           "offset": 57344
         },
         {
-          "path": "v1.0.0/phosphor.bin",
+          "path": "v1.0.2/phosphor.bin",
           "offset": 65536
         },
         {
-          "path": "v1.0.0/assets.bin",
+          "path": "v1.0.2/assets.bin",
           "offset": 9502720
         }
       ]
