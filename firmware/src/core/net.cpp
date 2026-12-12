@@ -26,6 +26,7 @@
 #include <Preferences.h>
 #include <esp_mac.h>
 #include "net.h"
+#include "BootGuard.h"  // regalo-donato
 #include "Board.h"
 #include "Assets.h"
 #include "Audio.h"
@@ -496,6 +497,7 @@ void Net_Begin(bool force_portal)
   while (!connected && wm.getConfigPortalActive()) {  // ends on a save, a timeout, or when Improv got us online
     wm.process();
     Improv_Poll();
+    BootGuard_Tick();  // regalo-donato: esperar en el portal también cuenta como arranque estable
     if (Net_Connected() && !Improv_Busy()) {
       wm.stopConfigPortal();
       break;
