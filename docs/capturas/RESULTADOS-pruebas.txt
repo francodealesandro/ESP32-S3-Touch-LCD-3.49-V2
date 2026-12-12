@@ -1,0 +1,36 @@
+fecha       válida  edad  días vividos  días al próximo  XP%  cumple saludo
+2026-12-09  sí      19    7304          1                99            OK
+2026-12-10  sí      20    7305          0                100  sí     sí  OK
+2026-12-11  sí      20    7306          364              0           sí  OK
+2027-12-09  sí      20    7669          1                99            OK
+2027-12-10  sí      21    7670          0                100  sí     sí  OK
+2027-12-11  sí      21    7671          365              0           sí  OK
+2028-12-09  sí      21    8035          1                99            OK
+2028-12-10  sí      22    8036          0                100  sí     sí  OK
+2028-12-11  sí      22    8037          364              0           sí  OK
+2030-12-09  sí      23    8765          1                99            OK
+2030-12-10  sí      24    8766          0                100  sí     sí  OK
+2030-12-11  sí      24    8767          364              0           sí  OK
+2026-12-31  sí      20    7326          344              5           sí  OK
+2027-01-01  sí      20    7327          343              6             OK
+2027-12-31  sí      21    7691          345              5           sí  OK
+2028-01-01  sí      21    7692          344              6             OK
+2028-02-29  sí      21    7751          285              22            OK
+2028-03-01  sí      21    7752          284              22            OK
+2029-12-09  sí      22    8400          1                99            OK
+2029-12-10  sí      23    8401          0                100  sí     sí  OK
+2026-01-01  sí      19    6962          343              6             OK
+2000-01-01  NO (--) --    --            --               --            OK
+1970-01-01  NO (--) --    --            --               --            OK
+2025-12-31  NO (--) --    --            --               --            OK
+2026-02-29  NO (--) --    --            --               --            OK
+2026-13-01  NO (--) --    --            --               --            OK
+2100-01-01  NO (--) --    --            --               --            OK
+TABLA: todo bien
+
+Contraste WCAG (peor caso de la tinta contra el fondo en su zona; pide >= 4.5):
+VFD    principal  9.05  acento  4.64  secundaria  5.48   (texto derecho) | cifras de la edad (principal):  9.05
+C64    principal 12.21  acento  6.66  secundaria  7.94   (texto derecho) | cifras de la edad (principal): 10.39
+Amiga  principal 11.34  acento  4.77  secundaria  7.68   (texto derecho) | cifras de la edad (principal): 15.81
+2600   principal 18.10  acento 12.86  secundaria  8.56   (texto derecho) | cifras de la edad (principal):  7.99
+capturas en docs/capturas/: 20 archivos
