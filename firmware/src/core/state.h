@@ -8,6 +8,12 @@
 #define FW_VERSION "dev"
 #endif
 
+// regalo-donato: id de compilación (commit corto) que pone tools/build-donato.sh con -DFW_BUILD; FW_ID es lo que se muestra.
+#ifndef FW_BUILD
+#define FW_BUILD "dev"
+#endif
+#define FW_ID FW_VERSION " (" FW_BUILD ")"
+
 enum class Mode { Clock, Info, Message, Image, Aquarium, AquariumNight, Radio, Weather, Timer, Snow, Fire, Sea, Study, Wave, Lava, Hourglass, Settings, Tools, Play, App, Cumple };  // regalo-donato: Cumple al final para no mover los bits de los avisos
 
 struct DeviceState {
