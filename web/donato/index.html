@@ -14,6 +14,7 @@
     code { background: #1a2233; padding: .1rem .35rem; border-radius: 4px; }
     .caja { background: #121a2b; border: 1px solid #25324d; border-radius: 10px; padding: 1rem 1.2rem; margin: 1rem 0; }
     .aviso { background: #2a2410; border-color: #6b5a1a; }
+    .volver { display: inline-block; margin-bottom: 1rem; text-decoration: none; font: inherit; font-weight: 600; padding: .5rem 1rem; border-radius: 8px; background: #25324d; color: #d8e6f2; }
     button { font: inherit; font-weight: 600; padding: .7rem 1.2rem; border-radius: 8px; border: 0; cursor: pointer; }
     .base button { background: #ff4fd8; color: #1a0a17; }
     .orig button { background: #5ef2ff; color: #06202a; }
@@ -22,9 +23,10 @@
   </style>
 </head>
 <body>
+  <a class="volver" href="https://esp.fdealesandro.com.ar/">← Volver</a>
   <h1>🎂 Feliz cumple, Doni: nivel 20 desbloqueado</h1>
   <p class="sub">Donato, esto es para vos. Lo armé yo, Franco, y te lo dejo acá para que lo instales, lo toques y lo hagas tuyo.</p>
-  <p>Gracias por los consejos del Assassin's Creed, me salvaron varias veces. Te devuelvo la gauchada con algo que se enciende: una pantallita para tu escritorio con tu cumple, los mensajes de la familia y todo lo que trae el proyecto original (reloj, clima, radio y más). Hacelo a tu manera; si te mandás una macana, acá abajo siempre podés volver.</p>
+  <p>Gracias por los consejos del Assassin's Creed, me salvaron varias veces. Te devuelvo la gauchada con algo que se enciende: una pantallita para tu escritorio con tu cumple (tu edad, los días que llevás de partida y cuánto falta para el próximo nivel) y todo lo que trae el proyecto original (reloj, clima, radio y más). Hacelo a tu manera; si te mandás una macana, acá abajo siempre podés volver.</p>
 
   <h2>Cómo se instala</h2>
   <ol>
@@ -37,7 +39,7 @@
 
   <div class="caja base">
     <h2 style="margin-top:0">Custom</h2>
-    <p>Es la que te dejé armada a mano, Doni: en español, con tu pantalla de cumple y los mensajes de la familia. Es tu punto de partida: cuando cambies cosas y quieras empezar de nuevo, volvé acá.</p>
+    <p>Es la que te dejé armada a mano, Doni: en español, con tu pantalla de cumple y su fondo propio en cada estilo. Es tu punto de partida: cuando cambies cosas y quieras empezar de nuevo, volvé acá.</p>
     <esp-web-install-button manifest="base/manifest.json">
       <button slot="activate">Instalar Custom</button>
       <span slot="unsupported">Este navegador no sirve. Abrí esta página en Chrome o Edge desde una compu.</span>
@@ -66,7 +68,7 @@
   <h2>Código y licencia</h2>
   <p>Esto es una versión modificada de <a href="https://github.com/melihkoray/phosphor" rel="noopener">phosphor</a>, de Melih Koray, bajo licencia
   <a href="LICENSE">GPL-3.0</a>. Los cambios (español, página de cumpleaños, ajustes por defecto) los hice yo con ayuda de mi equipo de IAs.
-  Como recibís el programa compilado, tenés derecho a pedir el código fuente: pedímelo a mí.
+  El código está en el repositorio público <a href="https://github.com/francodealesandro/ESP32-S3-Touch-LCD-3.49-V2" rel="noopener">francodealesandro/ESP32-S3-Touch-LCD-3.49-V2</a> (también lo podés pedir a mí).
   De dónde sale cada archivo: <a href="ORIGEN.md">ORIGEN.md</a>.</p>
 
   <footer>esp-web-tools 10.5.2 (Apache-2.0), alojado acá mismo, sin servicios externos.</footer>
