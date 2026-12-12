@@ -37,11 +37,11 @@ No hay claves ni datos personales en el binario. La actualización por Wi-Fi (OT
 Abrí **https://esp.fdealesandro.com.ar/donato/** en Chrome o Edge de una compu, con la placa conectada por USB-C (cable
 de datos):
 
-- **Instalar la versión de Franco (base)**: la de este proyecto. Sirve también para volver a la base después de cambiar cosas.
+- **Instalar Custom**: la versión de Franco para Donato (la de este proyecto). Sirve también para volver a Custom después de cambiar cosas.
 - **Volver a phosphor original**: el release oficial v2.0.3 sin modificar.
 
 La instalación es **por partes** y por defecto **no borra** la memoria: se conservan las redes Wi-Fi y los ajustes
-(base y original comparten la misma tabla de particiones). La casilla «Borrar dispositivo» del instalador sí borra todo.
+(Custom y original comparten la misma tabla de particiones). La casilla «Borrar dispositivo» del instalador sí borra todo.
 
 ## Compilar (para quien quiera tocar el código)
 
@@ -53,7 +53,7 @@ tools/build-donato.sh v1.0.0        # compila y deja las partes de flash en buil
 tools/build-site-donato.sh v1.0.0 <carpeta-con-el-release-de-phosphor-v2.0.3>   # arma web/donato/ (sitio estático)
 ```
 
-`web/donato/` es el sitio estático: `base/` (esta versión), `original/` (release oficial verificado con su
+`web/donato/` es el sitio estático: `base/` (Custom, esta versión; la carpeta conserva el nombre `base` en la URL), `original/` (release oficial verificado con su
 `SHA256SUMS.txt` y `gh attestation verify`), `vendor/esp-web-tools/` (autoalojado, hash en `web/VENDOR.lock`),
 `_headers` (CSP estricta) y [`ORIGEN.md`](web/donato/ORIGEN.md) con el commit y los sha256.
 

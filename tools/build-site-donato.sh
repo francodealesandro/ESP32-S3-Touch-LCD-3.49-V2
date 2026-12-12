@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # regalo-donato: arma el sitio ESTÁTICO de instalación (web/donato/) con dos versiones instalables:
-#   base      = la versión de Franco para Donato (build/out de tools/build-donato.sh)
+#   base/    = Custom, la versión de Franco para Donato (la carpeta se llama base por la URL) (build/out de tools/build-donato.sh)
 #   original  = phosphor v2.0.3 SIN modificar (release de melihkoray, verificado con SHA256SUMS y attestation)
 # Uso: tools/build-site-donato.sh vX.Y.Z <dir-release-upstream> [dir-salida=web]
 # No firma, no publica y no toca ninguna placa: publicar lo hace Vision con el OK de Franco.
@@ -19,7 +19,7 @@ PARTS=(bootloader.bin:0 partitions.bin:32768 boot_app0.bin:57344 phosphor.bin:65
 for p in "${PARTS[@]}"; do [ -s "build/out/${p%%:*}" ] || { echo "falta build/out/${p%%:*} (correr tools/build-donato.sh $VERSION)" >&2; exit 1; }; done
 grep -aq "$VERSION" build/out/phosphor.bin || { echo "build/out/phosphor.bin no contiene la versión $VERSION" >&2; exit 1; }
 for f in bootloader.bin partitions.bin boot_app0.bin; do
-  cmp -s "build/out/$f" "$UP/$f" || { echo "AVISO: $f de la base difiere del original; revisar antes de publicar (base y original deben compartir particiones)" >&2; }
+  cmp -s "build/out/$f" "$UP/$f" || { echo "AVISO: $f de Custom difiere del original; revisar antes de publicar (base y original deben compartir particiones)" >&2; }
 done
 
 # 2. el original: verificar contra el SHA256SUMS del release
@@ -66,7 +66,7 @@ commit="$(git rev-parse HEAD)"
 cat > "$SITE/ORIGEN.md" <<EOT
 # Origen de los binarios
 
-- **base ($VERSION):** compilada del commit \`$commit\` de este proyecto (copia privada de phosphor con los cambios de regalo-donato).
+- **Custom ($VERSION), carpeta base/:** compilada del commit \`$commit\` de este proyecto (copia privada de phosphor con los cambios de regalo-donato).
   sha256:
 $(cd build/out && sha256sum *.bin | sed 's/^/  /')
 - **original ($UPVER):** release oficial de https://github.com/melihkoray/phosphor/releases/tag/$UPVER, sin modificar.

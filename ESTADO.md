@@ -1,7 +1,7 @@
 # ESTADO: regalo-donato (leer esto primero si se perdió el contexto)
 
 Actualizado: 2026-12-12 15:40 ART, por legion·regalo-donato (Sonnet, implementación; el diseño de abajo sigue vigente).
-Festejo: **hoy 12/12, 19:00 ART**. Prioridad: una versión base instalable desde el navegador antes de las 18:00.
+Festejo: **hoy 12/12, 19:00 ART**. Prioridad: una versión Custom instalable desde el navegador antes de las 18:00.
 
 ## Autorizaciones y límites (al 12/12)
 - Franco aprobó vía Vision implementar, compilar y dejar todo listo para publicar (aprobación tipo `aprobacion`, hilo `h1212174819-29427`).
@@ -68,7 +68,7 @@ Los escribió la IA; van firmados solo con el nombre. Nada de datos personales m
 2. MAMÁ: ¡Feliz cumple, Donato! Te queremos mucho.
 3. PAPÁ: ¡Feliz cumple! A seguir sumando XP.
 4. KEVIN: ¡Feliz cumple, primo! Partida nueva, nivel 20.
-5. FRANCO: Este aparatito es tuyo: cambialo, rompelo, y si algo sale mal, volvé a la base.
+5. FRANCO: Este aparatito es tuyo: cambialo, rompelo, y si algo sale mal, volvé a Custom.
 6. JULIETA: ¡Feliz cumple, Dona! Que sea un año épico.
 7. MELINA: ¡Feliz cumple! Que tengas un gran año.
 8. DANIEL: ¡Feliz cumple! 100% de sincronización este año.
@@ -81,22 +81,22 @@ Idioma español, ciudad Buenos Aires (solo para clima y zona horaria; no es la d
 red de configuración `Donato-Setup-XXXX`. Las radios por defecto se dejan como vienen (fase 2: radios argentinas verificadas).
 
 ### 5. "Acerca de" y atribución (GPL-3.0)
-- Ajustes > Acerca de: `REGALO PARA DONATO · VERSIÓN BASE <ver>` / `BASADO EN PHOSPHOR DE MELIH KORAY` /
+- Ajustes > Acerca de: `REGALO PARA DONATO · <ver>` / `BASADO EN PHOSPHOR DE MELIH KORAY` /
   `LICENCIA GPL-3.0 · CÓDIGO: PEDÍSELO A FRANCO`.
-- README en español: qué es, atribución, qué cambió, cómo instalar y volver a la base. LICENSE intacto.
+- README en español: qué es, atribución, qué cambió, cómo instalar y volver a Custom. LICENSE intacto.
 - Cada archivo tocado lleva un comentario `// regalo-donato: <cambio>` en la cabecera (marca de cambios GPL §5a).
 
 ### 6. Actualizaciones
 - Aviso diario de phosphor (`core/UpdateCheck.cpp`): pasa a leer `https://esp.fdealesandro.com.ar/donato/base/manifest.json`
   y muestra `esp.fdealesandro.com.ar/donato`. Versión del firmware: `v1.0.0` (formato vX.Y.Z que el aviso entiende).
   Sale del equipo una vez por día: un GET a nuestro sitio (IP del equipo visible para el hosting). Nada más.
-- Actualizar = reinstalar desde la página por USB (botón "Instalar la base"), sin borrar: conserva Wi-Fi y ajustes.
+- Actualizar = reinstalar desde la página por USB (botón "Instalar Custom"), sin borrar: conserva Wi-Fi y ajustes.
 - **Fase 2 (después del festejo): OTA firmada por Wi-Fi**, portando `main/ota_verify.c` de esp32-s3-lcd-349 (mbedtls,
   ECDSA P-256, manifiesto firmado, anti-downgrade, rollback). Necesita decisión de claves (Vision) y OK de Jarvis.
 
 ### 7. Sitio (`web/`, lo publica Vision en `esp.fdealesandro.com.ar/donato/`)
 ```
-web/donato/index.html                 en español: "Instalar la versión de Franco (base)" y "Volver a phosphor original"
+web/donato/index.html                 en español: "Instalar Custom" y "Volver a phosphor original"
 web/donato/base/manifest.json         partes: bootloader 0x0, partitions 0x8000, boot_app0 0xe000, app 0x10000, assets 0x910000
 web/donato/base/v1.0.0/*.bin
 web/donato/original/manifest.json     mismas direcciones, binarios del release upstream v2.0.3 (sin modificar)
@@ -106,7 +106,7 @@ web/donato/vendor/esp-web-tools/      10.5.2 autoalojado, hash de web/VENDOR.loc
 web/_headers                          CSP estricta como docs/SITIO.md de esp32-s3-lcd-349
 ```
 - Instalación **por partes** (nunca imagen fusionada: borraría NVS). `new_install_prompt_erase: true` (casilla sin marcar).
-- La base y la original usan la misma tabla de particiones: se puede ir y volver cuando quiera.
+- Custom y la original usan la misma tabla de particiones: se puede ir y volver cuando quiera.
 
 ## Plan de implementación (en orden; cada paso = commit chico)
 1. `tools/build-donato.sh` + compilar phosphor sin cambios (valida el toolchain). ← en curso
@@ -123,7 +123,7 @@ web/_headers                          CSP estricta como docs/SITIO.md de esp32-s
 - [x] Español (`settings::es()`, `L(en, es)`), tildes en fuentes retro, defaults Argentina, nombre `donato`.
 - [x] Página CUMPLE (`Cumple.cpp`, textos en `Donato.h`); queda 2.ª en el anillo (después del reloj, no 1.ª: los ajustes asumen que el índice 0 es el reloj) y es la que se ve al arrancar.
 - [x] Acerca de + atribución; aviso de versión apunta a esp.fdealesandro.com.ar/donato; página web de ajustes en español.
-- [x] Compila limpio (v1.0.0, 46 % de la app). `tools/build-site-donato.sh` arma `web/donato/` (base + original verificado, esp-web-tools 10.5.2 autoalojado). README en español.
+- [x] Compila limpio (v1.0.0, 46 % de la app). `tools/build-site-donato.sh` arma `web/donato/` (Custom + original verificado, esp-web-tools 10.5.2 autoalojado). README en español.
 
 ## Pendiente / sin probar
 - **Nada se probó en la placa ni en un navegador real.** No hay simulación visual de la página CUMPLE: el layout está calculado a mano (ver `Cumple.cpp`); puede necesitar ajustes de posición al verla.

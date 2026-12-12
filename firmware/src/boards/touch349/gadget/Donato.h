@@ -17,7 +17,7 @@ static const DonatoMsg DONATO_MENSAJES[] = {
   { "MAMÁ", "¡Feliz cumple, Donato! Te queremos mucho." },
   { "PAPÁ", "¡Feliz cumple! A seguir sumando XP." },
   { "KEVIN", "¡Feliz cumple, primo! Partida nueva, nivel 20." },
-  { "FRANCO", "Este aparatito es tuyo: cambialo, rompelo, y si algo sale mal, volvé a la base." },
+  { "FRANCO", "Este aparatito es tuyo: cambialo, rompelo, y si algo sale mal, volvé a Custom." },
   { "JULIETA", "¡Feliz cumple, Dona! Que sea un año épico." },
   { "MELINA", "¡Feliz cumple! Que tengas un gran año." },
   { "DANIEL", "¡Feliz cumple! 100% de sincronización este año." },

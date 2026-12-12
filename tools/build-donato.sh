@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# regalo-donato: compila la versión base para la Waveshare ESP32-S3-Touch-LCD-3.49 (V2) y deja las partes de flash
+# regalo-donato: compila la versión Custom para la Waveshare ESP32-S3-Touch-LCD-3.49 (V2) y deja las partes de flash
 # en build/out/ (mismos nombres y direcciones que el release de phosphor). Variante en español de ../build.sh.
 #
 #   tools/build-donato.sh v1.0.0
