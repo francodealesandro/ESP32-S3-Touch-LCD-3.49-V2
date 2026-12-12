@@ -1,6 +1,6 @@
 # ESTADO: regalo-donato (leer esto primero si se perdió el contexto)
 
-Actualizado: 2026-12-12 15:10 ART, por legion·regalo-donato (Opus, fase de diseño).
+Actualizado: 2026-12-12 15:40 ART, por legion·regalo-donato (Sonnet, implementación; el diseño de abajo sigue vigente).
 Festejo: **hoy 12/12, 19:00 ART**. Prioridad: una versión base instalable desde el navegador antes de las 18:00.
 
 ## Autorizaciones y límites (al 12/12)
@@ -119,5 +119,13 @@ web/_headers                          CSP estricta como docs/SITIO.md de esp32-s
 8. Reporte a Friday. Fase 2 (OTA firmada, radios argentinas, portal traducido) queda anotada.
 
 ## Lo hecho
-- [x] Rama `feat/donato-base` desde phosphor v2.0.3 con el brief integrado.
-- [x] Toolchain en /tmp.
+- [x] Rama `feat/donato-base` desde phosphor v2.0.3 con el brief integrado; toolchain en /tmp.
+- [x] Español (`settings::es()`, `L(en, es)`), tildes en fuentes retro, defaults Argentina, nombre `donato`.
+- [x] Página CUMPLE (`Cumple.cpp`, textos en `Donato.h`); queda 2.ª en el anillo (después del reloj, no 1.ª: los ajustes asumen que el índice 0 es el reloj) y es la que se ve al arrancar.
+- [x] Acerca de + atribución; aviso de versión apunta a esp.fdealesandro.com.ar/donato; página web de ajustes en español.
+- [x] Compila limpio (v1.0.0, 46 % de la app). `tools/build-site-donato.sh` arma `web/donato/` (base + original verificado, esp-web-tools 10.5.2 autoalojado). README en español.
+
+## Pendiente / sin probar
+- **Nada se probó en la placa ni en un navegador real.** No hay simulación visual de la página CUMPLE: el layout está calculado a mano (ver `Cumple.cpp`); puede necesitar ajustes de posición al verla.
+- Primer flasheo: solo Franco, con respaldo `read_flash` previo.
+- Fase 2: OTA firmada por Wi-Fi, radios argentinas verificadas, portal de Wi-Fi traducido, mensajes de la familia (borrador de la IA: Franco los aprueba o cambia en `Donato.h`).
