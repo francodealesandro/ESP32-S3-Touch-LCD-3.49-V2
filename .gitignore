@@ -7,3 +7,5 @@ firmware/secrets.h
 node_modules/
 .claude/settings.local.json
 firmware/secrets.h
+!web/donato/**/*.bin
+.cache/
