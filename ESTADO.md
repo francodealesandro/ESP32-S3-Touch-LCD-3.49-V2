@@ -1,7 +1,12 @@
 # ESTADO: regalo-donato (leer esto primero si se perdió el contexto)
 
-Actualizado: 2026-12-12 17:38 ART, por legion·regalo-donato. Versión preparada: **v1.0.3 (7b53f18)**. Rama: `feat/donato-v1.0.3`, desde `origin/main`; no pusheada ni publicada, pendiente de revisión de Jarvis.
-Festejo: **hoy 12/12, 19:00 ART**. Prioridad: corregir el boot loop y dejar el instalador listo para revisión.
+Actualizado: 2026-12-12 19:23 ART, por legion·regalo-donato. Versión preparada: **v1.0.4 (a8200b3)** en `feat/donato-v1.0.4`. v1.0.3 sigue publicada; no reemplazar hasta la revisión de Jarvis.
+
+## Corrección apagado en portal Wi-Fi, v1.0.4
+- Se detectó que `Net_Begin()` mantiene el portal en un bucle de `setup()` antes de que empiece `loop()`. Como el sondeo de BOOT/PWR estaba en `keyDown()` desde `handleKey()`, ambos botones dejaban de responder mientras el portal no terminara, también en modo seguro.
+- Corrección: `Board::pollButtons()` es un punto de sondeo independiente del tacto. `Net_Begin()` lo llama desde el bucle del portal, y `Touch349Board` delega en el mismo `checkButtons()` usado por el loop normal. Se mantienen PWR 3 s, BOOT 3-5 s + soltar para apagar, BOOT 5 s para borrar Wi-Fi y el modo ROM durante reset.
+- Compilación v1.0.4 limpia: app 2.204.302 bytes. `phosphor.bin` SHA-256 `733d1917a330c7948662a61ef25c670d3af96a38484510a433ee2d6cc37c1e57`; ELF SHA-256 `daaf64cea8c11d542d843b3b25f7b205a538d0ae7d6de563b706642d7b9d524d`.
+- `tools/test-bootguard.sh` y `tools/test-cumple.sh` pasan. El chequeo de código confirma que el bucle del portal llama `Board::pollButtons()`; `web/donato/SHA256SUMS` valida todos los archivos. No se probó en placa; no flashear ni publicar. v1.0.3 sigue publicada hasta revisión de Jarvis.
 
 ## Incidente v1.0.2 y corrección v1.0.3 (12/12)
 - El log completo confirma `Stack canary watchpoint triggered (loopTask)` y luego `Double exception` durante `settings::begin()` al arrancar.

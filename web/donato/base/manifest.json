@@ -1,7 +1,7 @@
 {
-  "name": "REGALO DE DONI · Custom v1.0.3 (7b53f18)",
-  "version": "v1.0.3",
-  "build": "7b53f18",
+  "name": "REGALO DE DONI · Custom v1.0.4 (a8200b3)",
+  "version": "v1.0.4",
+  "build": "a8200b3",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 0,
   "builds": [
@@ -9,23 +9,23 @@
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "v1.0.3/bootloader.bin",
+          "path": "v1.0.4/bootloader.bin",
           "offset": 0
         },
         {
-          "path": "v1.0.3/partitions.bin",
+          "path": "v1.0.4/partitions.bin",
           "offset": 32768
         },
         {
-          "path": "v1.0.3/boot_app0.bin",
+          "path": "v1.0.4/boot_app0.bin",
           "offset": 57344
         },
         {
-          "path": "v1.0.3/phosphor.bin",
+          "path": "v1.0.4/phosphor.bin",
           "offset": 65536
         },
         {
-          "path": "v1.0.3/assets.bin",
+          "path": "v1.0.4/assets.bin",
           "offset": 9502720
         }
       ]

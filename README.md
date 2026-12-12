@@ -214,8 +214,8 @@ arduino-cli lib install "U8g2@2.36.18" "WiFiManager@2.0.17" "SensorLib@0.3.1"   
 ```
 
 ```bash
-tools/build-donato.sh v1.0.3          # compila Custom; las partes para flashear quedan en build/out/ (con SHA256SUMS.txt)
-tools/build-site-donato.sh v1.0.3 <carpeta-con-el-release-de-phosphor-v2.0.3>   # arma el sitio estático web/donato/
+tools/build-donato.sh v1.0.4          # compila Custom; las partes para flashear quedan en build/out/ (con SHA256SUMS.txt)
+tools/build-site-donato.sh v1.0.4 <carpeta-con-el-release-de-phosphor-v2.0.3>   # arma el sitio estático web/donato/
 tools/test-bootguard.sh             # simula arranques fallidos, recuperación y modo seguro en la PC
 tools/test-cumple.sh                  # pruebas en la PC: cuenta de edad y días, contraste de texto por estilo y capturas
 ```
@@ -264,15 +264,16 @@ firmware ni de la página de instalación.
 ## Versión instalable
 
 <!-- VERSION-INICIO -->
-**Versión preparada: `v1.0.3 (7b53f18)`**. Es exactamente la cadena que muestra la placa (al arrancar, en **Ajustes > Acerca de**, en la
+**Versión preparada: `v1.0.4 (a8200b3)`**. Es exactamente la cadena que muestra la placa (al arrancar, en **Ajustes > Acerca de**, en la
 pantalla Info y en `GET /status`: `fw` + `build`) y la que figura en el manifiesto y en la página de instalación.
 
 | Versión (id en la placa) | Commit del código | sha256 de `phosphor.bin` |
 |---|---|---|
-| **v1.0.3 (7b53f18)** | `7b53f18` | `bf2abadc99be0587c8f3aec7ced1ad111368911465f22d367b25617704aad4d3` |
+| **v1.0.4 (a8200b3)** | `a8200b3` | `733d1917a330c7948662a61ef25c670d3af96a38484510a433ee2d6cc37c1e57` |
 
-Esta versión corrige el desborde de pila en `settings::begin()` que causaba reinicios durante el arranque. PWR mantenido 3 s apaga; BOOT
-mantenido entre 3 y 5 s y soltado apaga, mientras que mantener BOOT 5 s conserva el borrado del Wi-Fi. El build no se probó en la placa.
+Esta versión sondea BOOT y PWR también mientras el portal Wi-Fi está abierto, antes de que empiece `loop()`. PWR mantenido 3 s apaga; BOOT
+mantenido entre 3 y 5 s y soltado apaga, mientras que mantener BOOT 5 s conserva el borrado del Wi-Fi. Pasan las pruebas host de BootGuard y
+cumple, y el checksum de todos los archivos del sitio valida. El firmware no se probó en la placa.
 
 Si lo que ves en la placa no coincide, no es esta versión: reinstalá desde la página. La tabla completa (con el original y las versiones retiradas)
 está en [`web/donato/ORIGEN.md`](web/donato/ORIGEN.md).
