@@ -505,8 +505,8 @@ void SettingsUi_Draw()
   } else if (sel == ABOUT) {
     String host = state.name + ".local/settings";
     String news = String(L("NEW: ", "NUEVA: ")) + UpdateCheck_Newer();
-    const char *p[4] = { "PHOSPHOR " FW_VERSION, L("MORE ON YOUR PHONE:", "MAS EN TU CELU:"), host.c_str(),
-                         "github.com/melihkoray/phosphor" };
+    const char *p[4] = { "REGALO PARA DONATO " FW_VERSION, L("BASED ON PHOSPHOR BY MELIH KORAY", "BASADO EN PHOSPHOR DE M. KORAY"), host.c_str(),
+                         L("GPL-3.0. ASK FRANCO FOR THE CODE", "GPL-3.0. PEDI EL CODIGO A FRANCO") };  // regalo-donato: acerca de + atribución
     if (*UpdateCheck_Newer()) {  // a newer release is out: say so, with where to get it (the device never installs it)
       p[1] = news.c_str();
       p[2] = UpdateCheck_Site();

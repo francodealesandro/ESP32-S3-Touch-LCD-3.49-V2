@@ -1,3 +1,4 @@
+// regalo-donato: modificado (español, URL de actualizaciones, acerca de) respecto de phosphor v2.0.3
 #include <HTTPClient.h>
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
@@ -6,8 +7,8 @@
 #include "UpdateCheck.h"
 #include "state.h"
 
-#define MANIFEST_URL "https://melihkoray.github.io/phosphor/manifest.json"
-#define SITE "melihkoray.github.io/phosphor"
+#define MANIFEST_URL "https://esp.fdealesandro.com.ar/donato/base/manifest.json"  // regalo-donato: nuestro sitio, no el de phosphor
+#define SITE "esp.fdealesandro.com.ar/donato"
 #define FIRST_DELAY_MS 20000UL        // after boot: give Wi-Fi, NTP and the first radio start time to settle
 #define POLL_MS 5000UL                // waiting for Wi-Fi / time
 #define BUSY_RETRY_MS 60000UL         // radio playing: look again in a minute

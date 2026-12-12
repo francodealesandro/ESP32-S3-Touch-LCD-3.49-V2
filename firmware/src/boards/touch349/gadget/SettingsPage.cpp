@@ -1,3 +1,4 @@
+// regalo-donato: modificado (español, URL de actualizaciones, acerca de) respecto de phosphor v2.0.3
 #ifdef BOARD_TOUCH349
 
 #include "Settings.h"
@@ -87,7 +88,7 @@ button.warn:hover { border-color: var(--hot); color: var(--hot); }
     <h2 id="t-disp">Display</h2>
     <div class="row" style="flex-wrap:wrap;gap:18px">
       <div class="shrink"><label id="t-lang">Language</label>
-        <div class="seg" id="lang"><button data-v="en">English</button><button data-v="tr">Türkçe</button></div></div>
+        <div class="seg" id="lang"><button data-v="en">English</button><button data-v="es">Español</button></div></div>
       <div class="shrink"><label id="t-clock">Clock</label>
         <div class="seg" id="h24"><button data-v="1">24 h</button><button data-v="0">12 h</button></div></div>
       <div class="shrink"><label id="t-unit">Temperature</label>
@@ -149,14 +150,14 @@ button.warn:hover { border-color: var(--hot); color: var(--hot); }
 
 <script>
 const $ = s => document.querySelector(s);
-let S = { city: '', lat: 0, lon: 0, lang: 'en', h24: '1', unit: 'c', night: '0', hide: '', focus: 25, short: 5, long: 15, groups: [], stations: [] };
+let S = { city: '', lat: 0, lon: 0, lang: 'es', h24: '1', unit: 'c', night: '0', hide: '', focus: 25, short: 5, long: 15, groups: [], stations: [] };
 
-const TR = {
-  't-title': 'Ayarlar', 't-sub': 'Kaydet’e basınca cihazda hemen geçerli olur.', 't-loc': 'Konum', 't-now': 'Hava ve saat:',
-  't-disp': 'Ekran', 't-lang': 'Dil', 't-clock': 'Saat', 't-unit': 'Sıcaklık', 't-night': 'Gece kısma (ekran %15)', 't-pages': 'Sayfalar', 't-pages-hint': 'Cihazda kaydırarak gezdiğin sayfalar. İstemediklerinin işaretini kaldır; saat ve bu ayar sayfası hep kalır.', 't-pomo': 'Odak sayacı (dakika)', 't-focus': 'Odak',
-  't-short': 'Kısa mola', 't-long': 'Uzun mola', 't-radio': 'Radyo',
-  't-radio-hint': 'Her grup radyo ekranında bir buton (en çok 7). Aynı butona tekrar dokununca gruptaki sonraki istasyona geçer.',
-  't-st-name': 'Ad (16 harf)', 't-into': 'Eklenecek grup', 't-codec': 'Cihaz sadece MP3 ve AAC yayınları çalar. ? işaretli istasyonlar biçimini bildirmiyor: önce deneyin.'
+const ES = {
+  't-title': 'Ajustes', 't-sub': 'Al tocar Guardar, el cambio se aplica enseguida en el equipo.', 't-loc': 'Ubicación', 't-now': 'Clima y hora:',
+  't-disp': 'Pantalla', 't-lang': 'Idioma', 't-clock': 'Reloj', 't-unit': 'Temperatura', 't-night': 'Modo noche (pantalla al 15%)', 't-pages': 'Páginas', 't-pages-hint': 'Las páginas por las que deslizás en el equipo. Destildá las que no quieras; el reloj y esta página de ajustes siempre quedan.', 't-pomo': 'Temporizador de enfoque (minutos)', 't-focus': 'Enfoque',
+  't-short': 'Descanso corto', 't-long': 'Descanso largo', 't-radio': 'Radio',
+  't-radio-hint': 'Cada grupo es un botón en la pantalla de radio (hasta 7). Tocar el mismo botón de nuevo pasa a la siguiente emisora del grupo.',
+  't-st-name': 'Nombre (16 letras)', 't-into': 'Grupo donde agregar', 't-codec': 'El equipo solo reproduce MP3 y AAC. Las emisoras con ? no informan el formato: probalas primero.'
 };
 const EN = {};
 document.querySelectorAll('[id^="t-"]').forEach(e => EN[e.id] = e.textContent);
@@ -164,9 +165,9 @@ const W = {
   en: { search: 'Search', city: 'Search a city', st: 'Station name, genre or country', save: 'Save', saved: 'Saved. The device is updated.',
         add: 'Add', test: '▶ Test', group: '+ Group', del: 'Delete', none: 'No stations yet', found0: 'Nothing found', testing: 'Playing on the device…',
         exp: 'Export list', imp: 'Import list', modeS: 'Search', modeU: 'Stream URL', loading: 'Searching…', unsaved: 'Not saved yet', try: 'test first' },
-  tr: { search: 'Ara', city: 'Şehir ara', st: 'İstasyon adı, tür ya da ülke', save: 'Kaydet', saved: 'Kaydedildi. Cihaz güncellendi.',
-        add: 'Ekle', test: '▶ Dene', group: '+ Grup', del: 'Sil', none: 'Henüz istasyon yok', found0: 'Bulunamadı', testing: 'Cihazda çalıyor…',
-        exp: 'Listeyi dışa aktar', imp: 'Listeyi içe aktar', modeS: 'Ara', modeU: 'Yayın adresi', loading: 'Aranıyor…', unsaved: 'Henüz kaydedilmedi', try: 'önce dene' }
+  es: { search: 'Buscar', city: 'Buscar ciudad', st: 'Nombre, género o país', save: 'Guardar', saved: 'Guardado. El equipo ya se actualizó.',
+        add: 'Agregar', test: '▶ Probar', group: '+ Grupo', del: 'Borrar', none: 'Todavía no hay emisoras', found0: 'No se encontró nada', testing: 'Sonando en el equipo…',
+        exp: 'Exportar lista', imp: 'Importar lista', modeS: 'Buscar', modeU: 'URL de la emisora', loading: 'Buscando…', unsaved: 'Sin guardar todavía', try: 'probala primero' }
 };
 const w = k => W[S.lang][k];
 
@@ -198,7 +199,7 @@ function seg(id, val, onPick) {
   });
 }
 function texts() {
-  const T = S.lang === 'tr' ? TR : EN;
+  const T = S.lang === 'es' ? ES : EN;
   for (const id in T) { const e = document.getElementById(id); if (e) e.textContent = T[id]; }
   document.documentElement.lang = S.lang;
   $('#city-go').textContent = $('#st-go').textContent = w('search');
@@ -243,14 +244,14 @@ function render() {
   $('#add-group').disabled = S.groups.length >= 7;
   fillGroupSelect();
 }
-const PAGES = [['clock', 'Clock', 'Saat', 1], ['radio', 'Radio', 'Radyo'], ['weather', 'Weather', 'Hava durumu'], ['timer', 'Timer', 'Sayaç'],
-  ['study', 'Focus', 'Odak'], ['hourglass', 'Hourglass', 'Kum saati'], ['aquarium', 'Fish tank', 'Akvaryum'], ['snow', 'Snow', 'Kar'],
-  ['fire', 'Fireplace', 'Şömine'], ['sea', 'Lighthouse', 'Fener'], ['wave', 'Ship', 'Gemi'], ['lava', 'Lava lamp', 'Lav lambası'],
-  ['tools', 'Tools', 'Araçlar'], ['play', 'Play', 'Oyun'], ['settings', 'Settings', 'Ayarlar', 1]];
+const PAGES = [['clock', 'Clock', 'Reloj', 1], ['cumple', 'Birthday', 'Cumple'], ['radio', 'Radio', 'Radio'], ['weather', 'Weather', 'Clima'], ['timer', 'Timer', 'Temporizador'],
+  ['study', 'Focus', 'Enfoque'], ['hourglass', 'Hourglass', 'Reloj de arena'], ['aquarium', 'Fish tank', 'Pecera'], ['snow', 'Snow', 'Nieve'],
+  ['fire', 'Fireplace', 'Hogar'], ['sea', 'Lighthouse', 'Faro'], ['wave', 'Ship', 'Barco'], ['lava', 'Lava lamp', 'Lámpara de lava'],
+  ['tools', 'Tools', 'Herramientas'], ['play', 'Play', 'Juegos'], ['settings', 'Settings', 'Ajustes', 1]];
 function renderPages() {
   const hidden = new Set((S.hide || '').split(',').filter(Boolean)), box = $('#pages');
   box.innerHTML = '';
-  PAGES.forEach(([key, en, tr, locked]) => {
+  PAGES.forEach(([key, en, es, locked]) => {
     const l = document.createElement('label'), c = document.createElement('input');
     c.type = 'checkbox'; c.checked = locked || !hidden.has(key); c.disabled = !!locked;
     l.className = c.checked ? '' : 'off';
@@ -259,7 +260,7 @@ function renderPages() {
       S.hide = PAGES.filter(p => hidden.has(p[0])).map(p => p[0]).join(',');
       l.className = c.checked ? '' : 'off'; dirty();
     };
-    l.append(c, S.lang === 'tr' ? tr : en);
+    l.append(c, S.lang === 'es' ? es : en);
     box.appendChild(l);
   });
 }
