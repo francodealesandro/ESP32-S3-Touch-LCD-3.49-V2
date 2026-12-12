@@ -54,6 +54,9 @@ lista es phosphor tal cual.
   *Son simulaciones hechas en una PC con el código real de la página (`tools/test-cumple.sh`), no fotos de la placa.*
 - **Valores por defecto para Argentina:** ciudad Buenos Aires (solo para el clima y la zona horaria), UTC−3, nombre del equipo `regalo-de-doni`
   (`regalo-de-doni.local`) y red de configuración `Regalo-de-Doni-XXXX`.
+- **Radio:** los botones por defecto son **LOFI** (las de siempre) y luego las de Argentina: **Radio Disney 94.3, La 100, Mitre AM 790, Urbana Play 104.3 y Radio Cristiana FM 88.3**
+  (de [radio-browser.info](https://www.radio-browser.info), probadas el 12/12/2026; detalle y límites en [`docs/RADIO.md`](docs/RADIO.md)). Los otros géneros de phosphor se
+  pueden volver a agregar desde la página de ajustes.
 - **Nombre: REGALO DE DONI** en la pantalla de arranque («REGALO DE DONI · Conectando al Wi-Fi...»), en el portal de configuración Wi-Fi
   (título y red `Regalo-de-Doni-XXXX`), en el nombre de red del equipo (`regalo-de-doni.local`) y en las páginas web del equipo.
 - **Versión visible:** la versión y el id de compilación (el commit corto) se ven al arrancar, en **Ajustes > Acerca de**, en la pantalla Info y en
