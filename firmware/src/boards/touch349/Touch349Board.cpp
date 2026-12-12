@@ -1,3 +1,4 @@
+// regalo-donato: modificado (español rioplatense, página CUMPLE, valores por defecto de Argentina) respecto de phosphor v2.0.3
 #ifdef BOARD_TOUCH349
 
 // Hardware side of the Waveshare ESP32-S3-Touch-LCD-3.49: pins, panel, touch, clock, battery. Pages are in Touch349Ui.cpp.
@@ -672,7 +673,7 @@ void Touch349Board::checkButtons(uint32_t now_ms)
     if (!boot_held_ && now_ms - boot_down_ms_ >= WIFI_RESET_HOLD_MS) {
       boot_held_ = true;
       setDisplayOn(true);
-      showNotice(L("Resetting Wi-Fi", "Wi-Fi sıfırlanıyor"), L("The setup network will open", "Kurulum ağı açılacak"));
+      showNotice(L("Resetting Wi-Fi", "Borrando el Wi-Fi"), L("The setup network will open", "Se abre la red de configuración"));
       delay(1500);
       Net_ResetWifi();
     }

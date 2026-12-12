@@ -1,3 +1,4 @@
+// regalo-donato: modificado (español rioplatense, página CUMPLE, valores por defecto de Argentina) respecto de phosphor v2.0.3
 #ifdef BOARD_TOUCH349
 
 #include "GameBlackjack.h"
@@ -154,33 +155,33 @@ struct Line {
   const char *en, *tr;
 };
 
-const Line LINES_START[] = { { "Ten hands. Most wins takes it.", "10 el. En çok kazanan alır." },
+const Line LINES_START[] = { { "Ten hands. Most wins takes it.", "10 manos. Gana el que más gane." },
                              { "Ten hands, you and me.", "10 el, sen ve ben." } };
-const Line LINES_DEAL[] = { { "Cards are flying. Pray.", "Kartlar uçuyor. Dua et." },
-                            { "Let's see what luck brings.", "Bakalım şans ne getirecek." },
-                            { "Shuffled by hand. Mine.", "Elle karıştırdım. Hem de benim elimle." } };
-const Line LINES_HIT[] = { { "Another one? Brave.", "Bir tane daha mı? Cesursun." },
-                           { "Greedy. I like it.", "Açgözlü. Hoşuma gitti." },
-                           { "Knock knock. Who's there? A card.", "Tık tık. Kim o? Kart." } };
-const Line LINES_PBUST[] = { { "Busted! Delicious.", "Patladın! Nefis." }, { "The house thanks you.", "Kasa teşekkür eder." } };
-const Line LINES_DBUST[] = { { "Oh no... I busted.", "Olamaz... patladım." }, { "That was not in the plan.", "Bu planda yoktu." } };
-const Line LINES_PBJ[] = { { "Blackjack?! Who tipped you?", "Blackjack mı?! Kim söyledi sana?" }, { "Okay, okay. Take it.", "Tamam tamam. Al götür." } };
-const Line LINES_PUSH[] = { { "A tie. Nobody cries.", "Berabere. Kimse ağlamasın." }, { "Push. We call it friendship.", "Berabere. Buna dostluk deriz." } };
-const Line LINES_DWIN[] = { { "The house always wins.", "Kasa her zaman kazanır." },
-                            { "One more for the house.", "Bir sayı da kasaya." },
-                            { "Better luck next hand.", "Gelecek ele şans." } };
-const Line LINES_PWIN[] = { { "Beginner's luck.", "Acemi şansı." }, { "Enjoy it. It won't last.", "Tadını çıkar. Uzun sürmez." }, { "Hm. I let you win.", "Hm. Kazanmana izin verdim." } };
-const Line LINES_DBJ[] = { { "Blackjack. Sorry, not sorry.", "Blackjack. Üzgünüm, değilim." } };
+const Line LINES_DEAL[] = { { "Cards are flying. Pray.", "Vuelan las cartas. Rezá." },
+                            { "Let's see what luck brings.", "A ver qué trae la suerte." },
+                            { "Shuffled by hand. Mine.", "Mezclé a mano. Con estas manos." } };
+const Line LINES_HIT[] = { { "Another one? Brave.", "¿Otra más? Qué valiente." },
+                           { "Greedy. I like it.", "Ambicioso. Me gusta." },
+                           { "Knock knock. Who's there? A card.", "Toc toc. ¿Quién es? Una carta." } };
+const Line LINES_PBUST[] = { { "Busted! Delicious.", "¡Te pasaste! Qué rico." }, { "The house thanks you.", "La casa te agradece." } };
+const Line LINES_DBUST[] = { { "Oh no... I busted.", "No puede ser... me pasé." }, { "That was not in the plan.", "Esto no estaba en el plan." } };
+const Line LINES_PBJ[] = { { "Blackjack?! Who tipped you?", "¿Blackjack?! ¿Quién te avisó?" }, { "Okay, okay. Take it.", "Bueno, bueno. Llevatelo." } };
+const Line LINES_PUSH[] = { { "A tie. Nobody cries.", "Empate. Que nadie llore." }, { "Push. We call it friendship.", "Empate. Le decimos amistad." } };
+const Line LINES_DWIN[] = { { "The house always wins.", "La casa siempre gana." },
+                            { "One more for the house.", "Uno más para la casa." },
+                            { "Better luck next hand.", "Suerte en la próxima mano." } };
+const Line LINES_PWIN[] = { { "Beginner's luck.", "Suerte de principiante." }, { "Enjoy it. It won't last.", "Disfrutalo. No dura." }, { "Hm. I let you win.", "Mm. Te dejé ganar." } };
+const Line LINES_DBJ[] = { { "Blackjack. Sorry, not sorry.", "Blackjack. Perdón, pero no." } };
 const Line LINES_IDLE[] = { { "Hello? I have a family.", "Alo? Benim de ailem var." },
-                            { "Decide. The house is getting cold.", "Karar ver, kasa soğuyor." },
-                            { "Are you shy? Don't be.", "Utandın mı? Utanma." } };
-const Line LINES_POKE[] = { { "Hands off the dealer.", "Krupiyeye dokunma." }, { "Stop it. I'm ticklish.", "Yapma. Gıdığım var." } };
+                            { "Decide. The house is getting cold.", "Decidite, que se enfría la mesa." },
+                            { "Are you shy? Don't be.", "¿Te da vergüenza? No pasa nada." } };
+const Line LINES_POKE[] = { { "Hands off the dealer.", "No toques al crupier." }, { "Stop it. I'm ticklish.", "Pará. Tengo cosquillas." } };
 const Line LINES_SHUFFLE[] = { { "New deck. Fresh start.", "Yeni deste. Temiz sayfa." } };
-const Line LINES_MWIN[] = { { "You took the match. I need a holiday.", "Maçı aldın. Bana tatil lazım." },
-                            { "Fine. You win. This time.", "Peki. Kazandın. Bu seferlik." } };
-const Line LINES_MLOSE[] = { { "The match is mine. As always.", "Maç benim. Her zamanki gibi." },
-                             { "Better luck next match.", "Gelecek maça artık." } };
-const Line LINES_MDRAW[] = { { "A draw. Rematch?", "Berabere. Rövanş?" } };
+const Line LINES_MWIN[] = { { "You took the match. I need a holiday.", "Ganaste el partido. Necesito vacaciones." },
+                            { "Fine. You win. This time.", "Bueno. Ganaste. Por esta vez." } };
+const Line LINES_MLOSE[] = { { "The match is mine. As always.", "El partido es mío. Como siempre." },
+                             { "Better luck next match.", "Será en el próximo." } };
+const Line LINES_MDRAW[] = { { "A draw. Rematch?", "Empate. ¿Revancha?" } };
 
 struct Table {
   const Line *l;
@@ -813,7 +814,7 @@ void drawSide(uint32_t now)
   bool unlocked = (int32_t)(now - lock_until) >= 0;
   int big = H - 4 - BTN_Y0;
   if (ph == Ph::Start || ph == Ph::Result || ph == Ph::Over) {
-    const char *label = ph == Ph::Over ? L("AGAIN", "TEKRAR") : (hands_done >= HANDS ? L("RESULT", "SONUÇ") : L("DEAL", "DAĞIT"));
+    const char *label = ph == Ph::Over ? L("AGAIN", "OTRA") : (hands_done >= HANDS ? L("RESULT", "RESULTADO") : L("DEAL", "REPARTIR"));
     button(SIDE_X, BTN_Y0, SIDE_W, big, label, unlocked);
   } else {
     bool mine = ph == Ph::Player && unlocked;

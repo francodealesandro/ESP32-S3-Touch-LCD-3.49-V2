@@ -1,3 +1,4 @@
+// regalo-donato: modificado (español rioplatense, página CUMPLE, valores por defecto de Argentina) respecto de phosphor v2.0.3
 #ifdef BOARD_TOUCH349
 
 #include "Settings.h"
@@ -13,9 +14,9 @@ namespace settings {
 static const char *PATH = "/settings.txt";
 
 struct Values {
-  String city = "Istanbul";
-  float lat = 41.01f, lon = 28.98f;
-  bool tr = false;
+  String city = "Buenos Aires";
+  float lat = -34.61f, lon = -58.38f;
+  bool es = true;  // regalo-donato: Spanish by default
   bool h24 = true;
   bool fahr = false;
   int focus = 25, short_b = 5, long_b = 15;
@@ -60,7 +61,7 @@ static String serialize(const Values &v)
   out += "city=" + v.city + "\n";
   out += "lat=" + String(v.lat, 4) + "\n";
   out += "lon=" + String(v.lon, 4) + "\n";
-  out += String("lang=") + (v.tr ? "tr" : "en") + "\n";
+  out += String("lang=") + (v.es ? "es" : "en") + "\n";
   out += String("h24=") + (v.h24 ? "1" : "0") + "\n";
   out += String("unit=") + (v.fahr ? "f" : "c") + "\n";
   out += "night=" + String(v.night) + "\n";
@@ -92,7 +93,7 @@ static bool parse(const String &body, Values &v, String &err)
     if (k == "city") v.city = clean(val, 48);
     else if (k == "lat") v.lat = val.toFloat();
     else if (k == "lon") v.lon = val.toFloat();
-    else if (k == "lang") v.tr = val.startsWith("tr");
+    else if (k == "lang") v.es = val.startsWith("es");
     else if (k == "h24") v.h24 = val.toInt() != 0;
     else if (k == "unit") v.fahr = val.startsWith("f");
     else if (k == "night") v.night = constrain(val.toInt(), 0, NIGHT_MODES - 1);
@@ -236,7 +237,7 @@ bool apply(const String &body, String &err)
 }
 
 uint32_t version() { return ver; }
-bool tr() { return cur.tr; }
+bool es() { return cur.es; }
 bool h24() { return cur.h24; }
 bool fahrenheit() { return cur.fahr; }
 int nightMode() { return cur.night; }

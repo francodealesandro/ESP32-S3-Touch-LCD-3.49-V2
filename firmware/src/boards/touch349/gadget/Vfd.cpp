@@ -1,3 +1,4 @@
+// regalo-donato: modificado (español rioplatense, página CUMPLE, valores por defecto de Argentina) respecto de phosphor v2.0.3
 #ifdef BOARD_TOUCH349
 
 #include "Vfd.h"
@@ -109,6 +110,15 @@ static Resolved resolve(uint32_t cp)
     case 0x2026: return { '.', 0, 0 };
     case 0x2022: return { 0xB7, 0, 0 };
     case 0xDF: return { 'S', 0, 0 };
+    // regalo-donato: tildes del español (puntito arriba), Ñ con rayita, ¿ ¡ como ? !
+    case 0xC1: case 0xE1: return { 'A', 0x04, 0 };
+    case 0xC9: case 0xE9: return { 'E', 0x04, 0 };
+    case 0xCD: case 0xED: return { 'I', 0x04, 0 };
+    case 0xD3: case 0xF3: return { 'O', 0x04, 0 };
+    case 0xDA: case 0xFA: return { 'U', 0x04, 0 };
+    case 0xD1: case 0xF1: return { 'N', 0x0E, 0 };
+    case 0xBF: return { '?', 0, 0 };
+    case 0xA1: return { '!', 0, 0 };
   }
   if (cp >= 0xC0 && cp <= 0xFF) {
     static const char LATIN1[] = "AAAAAAACEEEEIIIIDNOOOOOxOUUUUYTsAAAAAAACEEEEIIIIDNOOOOO/OUUUUYTY";

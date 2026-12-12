@@ -1,3 +1,4 @@
+// regalo-donato: modificado (español rioplatense, página CUMPLE, valores por defecto de Argentina) respecto de phosphor v2.0.3
 #ifdef BOARD_TOUCH349
 
 #include "ToolApps.h"
@@ -239,10 +240,10 @@ static void levelMachine(float ax, float ay, bool flat, bool level)
   mdisc(RX + (int)ox, RY + (int)oy, 16, 0);
   mdisc(RX + (int)ox, RY + (int)oy, 12, air);
 
-  if (millis() < level_note_until) mtext(level_note_clear ? L("ZERO CLEARED", "SIFIR SİLİNDİ") : L("ZERO SET", "SIFIR AYARLANDI"), 24, 14, 2, k.hot);
+  if (millis() < level_note_until) mtext(level_note_clear ? L("ZERO CLEARED", "CERO BORRADO") : L("ZERO SET", "CERO FIJADO"), 24, 14, 2, k.hot);
   else {
-    mtext(L("SPIRIT LEVEL", "SU TERAZİSİ"), 24, 14, 2, k.dim);
-    if (level) mtext(L("LEVEL", "DÜZ"), 404 - textWidth(L("LEVEL", "DÜZ"), 2), 14, 2, k.good);
+    mtext(L("SPIRIT LEVEL", "NIVEL DE BURBUJA"), 24, 14, 2, k.dim);
+    if (level) mtext(L("LEVEL", "PLANO"), 404 - textWidth(L("LEVEL", "PLANO"), 2), 14, 2, k.good);
   }
   char buf[24];
   snprintf(buf, sizeof(buf), "%+.1f°", ax);
@@ -291,12 +292,12 @@ static void levelDraw(const DateTime &)
   Apps_Disc(RX + (int)ox, RY + (int)oy, 12, bubble);
 
   // angles
-  text(L("SPIRIT LEVEL", "SU TERAZİSİ"), TX, 14, 2, DIM_INK);
+  text(L("SPIRIT LEVEL", "NIVEL DE BURBUJA"), TX, 14, 2, DIM_INK);
   if (millis() < level_note_until) {
-    const char *n = level_note_clear ? L("ZERO CLEARED", "SIFIR SİLİNDİ") : L("ZERO SET", "SIFIR AYARLANDI");
+    const char *n = level_note_clear ? L("ZERO CLEARED", "CERO BORRADO") : L("ZERO SET", "CERO FIJADO");
     text(n, TX + TW - textWidth(n, 2), 14, 2, HOT_INK);
   } else if (level) {
-    text(L("LEVEL", "DÜZ"), TX + TW - textWidth(L("LEVEL", "DÜZ"), 2), 14, 2, HOT_INK);
+    text(L("LEVEL", "PLANO"), TX + TW - textWidth(L("LEVEL", "PLANO"), 2), 14, 2, HOT_INK);
   }
   char buf[24];
   snprintf(buf, sizeof(buf), "%+.1f°", ax);
@@ -385,20 +386,20 @@ static void coinMachine(int cx, int cy, int R, int ry, int face)
     mellipse(cx, cy, R - 10, ry - 10, &mid, 1);
   }
   if (ry > 38) {
-    const char *f = face ? "T" : L("H", "Y");
+    const char *f = face ? "T" : L("H", "C");
     text(f, cx - textWidth(f, 6) / 2 + 2, cy - 19, 6, Ink{ m[0] });
     text(f, cx - textWidth(f, 6) / 2, cy - 21, 6, Ink{ rgb(0, 0, 0) });
   }
   const int X0 = 226;
   if (flipping) mtext("...", X0, 40, 6, k.dim);
   else if (last_face < 0) {
-    mtext(L("TAP TO FLIP", "DOKUN: AT"), X0, 36, 4, k.bright, 400);
-    mtext(L("OR SHAKE IT", "YA DA SALLA"), X0, 78, 2, k.dim);
-  } else mtext(last_face ? L("TAILS", "TURA") : L("HEADS", "YAZI"), X0, 34, 7, last_face ? k.bright : k.hot, 400);
+    mtext(L("TAP TO FLIP", "TOCA: TIRAR"), X0, 36, 4, k.bright, 400);
+    mtext(L("OR SHAKE IT", "O SACUDI"), X0, 78, 2, k.dim);
+  } else mtext(last_face ? L("TAILS", "CRUZ") : L("HEADS", "CARA"), X0, 34, 7, last_face ? k.bright : k.hot, 400);
   char buf[40];
-  snprintf(buf, sizeof(buf), "%s %u", L("HEADS", "YAZI"), coin_count[0]);
+  snprintf(buf, sizeof(buf), "%s %u", L("HEADS", "CARA"), coin_count[0]);
   mtext(buf, X0, 128, 3, k.hot, 190);
-  snprintf(buf, sizeof(buf), "%s %u", L("TAILS", "TURA"), coin_count[1]);
+  snprintf(buf, sizeof(buf), "%s %u", L("TAILS", "CRUZ"), coin_count[1]);
   mtext(buf, X0 + 204, 128, 3, k.bright, 190);
 }
 
@@ -423,7 +424,7 @@ static void coinDraw(const DateTime &)
   ellipse(CX, cy + 4, R, ry, DIM);  // the rim
   ellipse(CX, cy, R, ry, face ? HOT : LIT);
   if (ry > 38) {
-    const char *f = face ? "T" : L("H", "Y");
+    const char *f = face ? "T" : L("H", "C");
     text(f, CX - 12, cy - 17, 5, Ink{ BG });
   }
 
@@ -431,16 +432,16 @@ static void coinDraw(const DateTime &)
   if (flipping) {
     text("...", X0, 40, 6, DIM_INK);
   } else if (last_face < 0) {
-    text(L("TAP TO FLIP", "DOKUN: AT"), X0, 48, 4, LIT_INK);
-    text(L("OR SHAKE IT", "YA DA SALLA"), X0, 84, 3, DIM_INK);
+    text(L("TAP TO FLIP", "TOCA: TIRAR"), X0, 48, 4, LIT_INK);
+    text(L("OR SHAKE IT", "O SACUDI"), X0, 84, 3, DIM_INK);
   } else {
-    const char *w = last_face ? L("TAILS", "TURA") : L("HEADS", "YAZI");
+    const char *w = last_face ? L("TAILS", "CRUZ") : L("HEADS", "CARA");
     text(w, X0, 30, 7, last_face ? HOT_INK : LIT_INK);
   }
   char buf[40];
-  snprintf(buf, sizeof(buf), "%s %u", L("HEADS", "YAZI"), coin_count[0]);
+  snprintf(buf, sizeof(buf), "%s %u", L("HEADS", "CARA"), coin_count[0]);
   text(buf, X0, 118, 3, LIT_INK);
-  snprintf(buf, sizeof(buf), "%s %u", L("TAILS", "TURA"), coin_count[1]);
+  snprintf(buf, sizeof(buf), "%s %u", L("TAILS", "CRUZ"), coin_count[1]);
   text(buf, X0 + 190, 118, 3, HOT_INK);
 }
 
@@ -524,19 +525,19 @@ static void breatheMachine(int CX, int CY, int big, int sz)
   const int X0 = 196;
   bool fresh = !br_running && !br_phase && !br_elapsed && !br_cycles;
   if (fresh) {
-    mtext(L("TAP TO START", "BAŞLAMAK İÇİN DOKUN"), X0, 48, 4, k.bright, 424);
-    mtext(L("BOX BREATHING 4-4-4-4", "KUTU NEFESİ 4-4-4-4"), X0, 92, 2, k.dim);
+    mtext(L("TAP TO START", "TOCA PARA EMPEZAR"), X0, 48, 4, k.bright, 424);
+    mtext(L("BOX BREATHING 4-4-4-4", "RESPIRACION 4-4-4-4"), X0, 92, 2, k.dim);
   } else {
     static const char *const EN[4] = { "BREATHE IN", "HOLD", "BREATHE OUT", "HOLD" };
     static const char *const TR[4] = { "NEFES AL", "TUT", "NEFES VER", "TUT" };
     mtext(L(EN[br_phase], TR[br_phase]), X0, 18, 4, br_phase % 2 ? k.hot : k.bright, 424);
     MachineDigits_Draw(String(4 - (int)(br_elapsed / 1000)), X0, 64, 56, 84, 0, br_phase % 2);
     char buf[24];
-    snprintf(buf, sizeof(buf), "%s %d", L("CYCLES", "TUR"), br_cycles);
+    snprintf(buf, sizeof(buf), "%s %d", L("CYCLES", "RONDA"), br_cycles);
     mtext(buf, 290, 84, 3, k.bright, 330);
-    if (!br_running) mtext(L("PAUSED", "DURAKLADI"), 290, 116, 2, k.hot);
+    if (!br_running) mtext(L("PAUSED", "PAUSA"), 290, 116, 2, k.hot);
   }
-  const char *b = br_beep ? L("BEEP ON", "BİP AÇIK") : L("BEEP OFF", "BİP KAPALI");
+  const char *b = br_beep ? L("BEEP ON", "BIP SI") : L("BEEP OFF", "BIP NO");
   mtext(b, 620 - textWidth(b, 2), 144, 2, k.dim);
 }
 
@@ -557,21 +558,21 @@ static void breatheDraw(const DateTime &)
   static const char *const EN[4] = { "BREATHE IN", "HOLD", "BREATHE OUT", "HOLD" };
   static const char *const TR[4] = { "NEFES AL", "TUT", "NEFES VER", "TUT" };
   if (fresh) {
-    text(L("TAP TO START", "BAŞLAMAK İÇİN DOKUN"), X0, 52, 3, LIT_INK);
-    text(L("BOX BREATHING 4-4-4-4", "KUTU NEFESİ 4-4-4-4"), X0, 90, 2, DIM_INK);
+    text(L("TAP TO START", "TOCA PARA EMPEZAR"), X0, 52, 3, LIT_INK);
+    text(L("BOX BREATHING 4-4-4-4", "RESPIRACION 4-4-4-4"), X0, 90, 2, DIM_INK);
   } else {
     text(L(EN[br_phase], TR[br_phase]), X0, 24, 5, br_phase % 2 ? HOT_INK : LIT_INK);
     char n[4];
     snprintf(n, sizeof(n), "%d", 4 - (int)(br_elapsed / 1000));
     text(n, X0, 84, 8, br_running ? LIT_INK : DIM_INK);
-    if (!br_running) text(L("PAUSED", "DURAKLADI"), X0 + 70, 100, 2, DIM_INK);
+    if (!br_running) text(L("PAUSED", "PAUSA"), X0 + 70, 100, 2, DIM_INK);
   }
   if (!fresh) {
     char buf[24];
-    snprintf(buf, sizeof(buf), "%s %d", L("CYCLES", "TUR"), br_cycles);
+    snprintf(buf, sizeof(buf), "%s %d", L("CYCLES", "RONDA"), br_cycles);
     text(buf, 360, 100, 3, DIM_INK);
   }
-  text(br_beep ? L("BEEP ON", "BİP AÇIK") : L("BEEP OFF", "BİP KAPALI"), 440, 140, 2, br_beep ? DIM_INK : GHOST_INK);
+  text(br_beep ? L("BEEP ON", "BIP SI") : L("BEEP OFF", "BIP NO"), 440, 140, 2, br_beep ? DIM_INK : GHOST_INK);
 }
 
 static uint32_t breatheFrameMs() { return br_running ? 40 : 0; }
@@ -655,7 +656,7 @@ static void scoreMachine(bool armed)
     rect(RESET_X, RESET_Y + RESET_H - 2, RESET_W, 2, 0);
     rect(RESET_X + RESET_W - 2, RESET_Y, 2, RESET_H, 0);
   } else frame(RESET_X, RESET_Y, RESET_W, RESET_H, k.bright);
-  const char *label = armed ? L("AGAIN?", "TEKRAR?") : L("RESET", "SIFIRLA");
+  const char *label = armed ? L("AGAIN?", "OTRA VEZ?") : L("RESET", "REINICIAR");
   text(label, textX(label, 2, RESET_X, RESET_X + RESET_W), RESET_Y + 7, 2, Ink{ armed ? rgb(0, 0, 0) : k.bright });
 }
 
@@ -675,7 +676,7 @@ static void scoreDraw(const DateTime &)
   bool armed = reset_armed_until && (int32_t)(millis() - reset_armed_until) < 0;
   uint16_t edge = armed ? HOT : DIM;
   frame(RESET_X, RESET_Y, RESET_W, RESET_H, edge);
-  const char *label = armed ? L("AGAIN?", "TEKRAR?") : L("RESET", "SIFIRLA");
+  const char *label = armed ? L("AGAIN?", "OTRA VEZ?") : L("RESET", "REINICIAR");
   text(label, textX(label, 2, RESET_X, RESET_X + RESET_W), RESET_Y + 7, 2, armed ? HOT_INK : DIM_INK);
 }
 
@@ -690,9 +691,9 @@ struct LampColor {
   uint8_t r, g, b;
 };
 static const LampColor LAMP[] = {
-  { "WARM WHITE", "SICAK BEYAZ", 255, 190, 110 }, { "COOL WHITE", "SOĞUK BEYAZ", 205, 225, 255 }, { "AMBER", "KEHRİBAR", 255, 130, 0 },
-  { "RED", "KIRMIZI", 255, 0, 0 },                { "GREEN", "YEŞİL", 0, 230, 40 },                { "BLUE", "MAVİ", 20, 60, 255 },
-  { "RAINBOW", "GÖKKUŞAĞI", 0, 0, 0 },
+  { "WARM WHITE", "BLANCO CALIDO", 255, 190, 110 }, { "COOL WHITE", "BLANCO FRIO", 205, 225, 255 }, { "AMBER", "AMBAR", 255, 130, 0 },
+  { "RED", "ROJO", 255, 0, 0 },                { "GREEN", "VERDE", 0, 230, 40 },                { "BLUE", "AZUL", 20, 60, 255 },
+  { "RAINBOW", "ARCOIRIS", 0, 0, 0 },
 };
 static constexpr int LAMP_COUNT = sizeof(LAMP) / sizeof(LAMP[0]), LAMP_RAINBOW = LAMP_COUNT - 1;
 static int lamp_idx = 0, lamp_prev_bright = -1;
@@ -774,10 +775,10 @@ static uint32_t lampFrameMs() { return lamp_idx == LAMP_RAINBOW ? 50 : 0; }
 
 // ---------------------------------------------------------------------------------------------------------------------
 
-const App APP_LEVEL = { "level", "LEVEL", "TERAZİ", iconLevel, false, false, levelEnter, nullptr, levelDraw, levelGesture, nullptr, levelFrameMs };
-const App APP_COIN = { "coin", "COIN", "YAZI-TURA", iconCoin, false, false, coinEnter, nullptr, coinDraw, coinGesture, coinTick, coinFrameMs };
-const App APP_BREATHE = { "breathe", "BREATHE", "NEFES", iconBreathe, false, false, breatheEnter, nullptr, breatheDraw, breatheGesture, breatheTick, breatheFrameMs };
-const App APP_SCORE = { "score", "SCORE", "SKOR", iconScore, false, false, nullptr, nullptr, scoreDraw, scoreGesture, scoreTick, scoreFrameMs };
-const App APP_LAMP = { "lamp", "LAMP", "LAMBA", iconLamp, false, true, lampEnter, lampExit, lampDraw, lampGesture, lampTick, lampFrameMs };
+const App APP_LEVEL = { "level", "LEVEL", "NIVEL", iconLevel, false, false, levelEnter, nullptr, levelDraw, levelGesture, nullptr, levelFrameMs };
+const App APP_COIN = { "coin", "COIN", "MONEDA", iconCoin, false, false, coinEnter, nullptr, coinDraw, coinGesture, coinTick, coinFrameMs };
+const App APP_BREATHE = { "breathe", "BREATHE", "RESPIRAR", iconBreathe, false, false, breatheEnter, nullptr, breatheDraw, breatheGesture, breatheTick, breatheFrameMs };
+const App APP_SCORE = { "score", "SCORE", "PUNTOS", iconScore, false, false, nullptr, nullptr, scoreDraw, scoreGesture, scoreTick, scoreFrameMs };
+const App APP_LAMP = { "lamp", "LAMP", "LAMPARA", iconLamp, false, true, lampEnter, lampExit, lampDraw, lampGesture, lampTick, lampFrameMs };
 
 #endif
