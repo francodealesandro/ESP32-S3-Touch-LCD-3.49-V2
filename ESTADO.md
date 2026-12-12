@@ -1,6 +1,6 @@
 # ESTADO: regalo-donato (leer esto primero si se perdió el contexto)
 
-Actualizado: 2026-12-12 15:40 ART, por legion·regalo-donato (Sonnet, implementación; el diseño de abajo sigue vigente).
+Actualizado: 2026-12-12 ~18:00 ART, por legion·regalo-donato. Versión actual: **v1.0.2** (ver README, sección «Versión instalable»). Rama de trabajo: `feat/donato-v1.0.2` (el PR #1 ya está mergeado a main).
 Festejo: **hoy 12/12, 19:00 ART**. Prioridad: una versión Custom instalable desde el navegador antes de las 18:00.
 
 ## Autorizaciones y límites (al 12/12)

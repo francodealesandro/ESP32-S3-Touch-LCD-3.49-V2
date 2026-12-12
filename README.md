@@ -259,16 +259,17 @@ firmware ni de la página de instalación.
 ## Versión instalable
 
 <!-- VERSION-INICIO -->
-**Versión instalable actual: `v1.0.2 (098dd9a)`**. Es exactamente la cadena que muestra la placa (al arrancar, en **Ajustes > Acerca de**, en la
+**Versión instalable actual: `v1.0.2 (1e39fb8)`**. Es exactamente la cadena que muestra la placa (al arrancar, en **Ajustes > Acerca de**, en la
 pantalla Info y en `GET /status`: `fw` + `build`) y la que figura en el manifiesto y en la página de instalación.
 
 | Versión (id en la placa) | Commit del código | sha256 de `phosphor.bin` |
 |---|---|---|
-| **v1.0.2 (098dd9a)** | `098dd9a` | `6544d1404e496ecf0b3d8e40911d05fd04ecc234325d82876d71a98729319161` |
+| **v1.0.2 (1e39fb8)** | `1e39fb8` | `176de1c028540e68aa5c8d664c28bbf45c2aa47ed3baa83a7a90626fd96d69ec` |
 
 Si lo que ves en la placa no coincide, no es esta versión: reinstalá desde la página. La tabla completa (con el original y las versiones retiradas)
 está en [`web/donato/ORIGEN.md`](web/donato/ORIGEN.md).
 <!-- VERSION-FIN -->
+
 
 
 
