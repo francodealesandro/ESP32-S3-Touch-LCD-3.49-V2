@@ -182,8 +182,9 @@ Los ajustes se guardan en la placa y sobreviven a los reinicios y a las actualiz
 
 **Táctil:** deslizá a la izquierda para la página siguiente, a la derecha para la anterior, arriba o abajo para el volumen; los toques manejan los
 botones de cada página. Mantené apretado sobre el reloj para prender o apagar la alarma, y sobre un temporizador para reiniciarlo.
-**Ajustes > Ayuda** en la placa lista todos los gestos. **Botones de la placa:** PWR prende y apaga la pantalla (mantenelo 3 s con batería para
-apagar), BOOT cambia el brillo (mantenelo 5 s para olvidar el Wi-Fi y abrir de nuevo la configuración), RESET reinicia.
+**Ajustes > Ayuda** en la placa lista todos los gestos. **Botones de la placa:** PWR prende y apaga la pantalla (mantenelo 3 s para apagar);
+BOOT cambia el brillo. Si lo mantenés entre 3 y 5 s y lo soltás, apaga la placa; si lo mantenés 5 s, olvida el Wi-Fi y abre la configuración.
+BOOT mantenido mientras reinicia sigue abriendo el modo de descarga USB. RESET reinicia.
 
 <img src="docs/img/buttons.jpg" width="600" alt="El borde trasero de la placa: los botones BOOT, PWR y RESET a la izquierda, el parlante en el medio">
 

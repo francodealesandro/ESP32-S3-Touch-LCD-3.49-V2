@@ -368,10 +368,13 @@ void Touch349Board::setDisplayOn(bool on)
   display_on_ = false;
 }
 
-// PWR held: dark screen, then the battery latch opens. On battery the board is off once PWR is let go; on USB it keeps
+// Show feedback before opening EXIO6. On battery the board is off once the button is released; on USB it keeps
 // running with the screen off and the next PWR tap wakes it.
 void Touch349Board::powerOff()
 {
+  setDisplayOn(true);
+  showNotice("APAGANDO...", "Soltá el botón para apagar");
+  delay(350);
   setDisplayOn(false);
   setPowerLatch(false);
 }
@@ -637,9 +640,8 @@ void Touch349Board::trackGesture(bool down, int x, int y, uint32_t now_ms)
   touching_ = down;
 }
 
-// PWR: tap = screen off/on, hold = power off. BOOT: tap = next brightness level (or wake), hold = Wi-Fi reset.
-// Both act on release, so a hold never also counts as a tap. A PWR press still down from switching the board on is
-// ignored until it is let go.
+// PWR: tap = screen off/on, hold = power off. BOOT: tap = brightness, 3-5 s = power off on release, 5 s = Wi-Fi reset.
+// BOOT remains a ROM download button only while the firmware is not running (for example during reset).
 void Touch349Board::checkButtons(uint32_t now_ms)
 {
   bool pwr = digitalRead(PWR_PIN) == LOW;
@@ -669,8 +671,16 @@ void Touch349Board::checkButtons(uint32_t now_ms)
     if (!boot_down_ms_) {
       boot_down_ms_ = now_ms;
       boot_held_ = false;
+      boot_poweroff_ = false;
+    }
+    // Defer the BOOT shutdown until release so the existing 5 s Wi-Fi reset gesture remains available.
+    if (!boot_held_ && !boot_poweroff_ && now_ms - boot_down_ms_ >= POWER_OFF_HOLD_MS) {
+      boot_poweroff_ = true;
+      setDisplayOn(true);
+      showNotice("APAGANDO...", "Soltá para apagar");
     }
     if (!boot_held_ && now_ms - boot_down_ms_ >= WIFI_RESET_HOLD_MS) {
+      boot_poweroff_ = false;
       boot_held_ = true;
       setDisplayOn(true);
       showNotice(L("Resetting Wi-Fi", "Borrando el Wi-Fi"), L("The setup network will open", "Se abre la red de configuración"));
@@ -678,10 +688,14 @@ void Touch349Board::checkButtons(uint32_t now_ms)
       Net_ResetWifi();
     }
   } else if (boot_down_ms_) {
-    bool tap = !boot_held_ && now_ms - boot_down_ms_ > BUTTON_DEBOUNCE_MS;
+    bool tap = !boot_held_ && !boot_poweroff_ && now_ms - boot_down_ms_ > BUTTON_DEBOUNCE_MS;
+    bool shutdown = boot_poweroff_;
     boot_down_ms_ = 0;
+    boot_poweroff_ = false;
     if (tap && Gadget_ButtonPressed()) {
       // stopped the alarm
+    } else if (shutdown) {
+      powerOff();
     } else if (tap && display_on_) {
       stepBrightness();
     } else if (tap) {

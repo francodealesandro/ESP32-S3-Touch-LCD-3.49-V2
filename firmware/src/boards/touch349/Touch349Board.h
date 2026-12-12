@@ -6,9 +6,9 @@
 // panel. Frames are RGB565 little endian, row major.
 //
 // The bar runs as the retro desk gadget (gadget/Gadget.h): swipe left/right = page, swipe up/down = volume, taps act on
-// the page. The two buttons on the back are the board's own: PWR (GPIO16) tap = screen off/on, hold 3 s = power off on
-// battery; BOOT (GPIO0) tap = next brightness step, hold 5 s = Wi-Fi reset; RESET restarts. Either button first stops a
-// ringing alarm. Touch never resets Wi-Fi: a palm resting on the glass must not wipe the setup.
+// the page. The two buttons on the back are the board's own: PWR (GPIO16) tap = screen off/on, hold 3 s = power off;
+// BOOT (GPIO0) tap = next brightness step, hold 3-5 s and release = power off, hold 5 s = Wi-Fi reset; RESET restarts.
+// BOOT held during reset still selects the ROM download mode. Touch never resets Wi-Fi.
 
 #include "gadget/Settings.h"
 #include <esp_lcd_panel_ops.h>
@@ -143,6 +143,7 @@ class Touch349Board : public Board {
   uint32_t boot_down_ms_ = 0;
   bool pwr_held_ = false;   // long press already acted, ignore the release
   bool boot_held_ = false;
+  bool boot_poweroff_ = false;  // pending until release; a 5 s hold still resets Wi-Fi
   bool pwr_armed_ = false;  // PWR still down from switching the board on: wait for its release first
 
   SemaphoreHandle_t expander_mx_ = nullptr;
