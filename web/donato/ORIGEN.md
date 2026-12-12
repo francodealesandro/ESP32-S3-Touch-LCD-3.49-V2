@@ -5,18 +5,18 @@ coincidir con esta tabla y con el manifiesto (`base/manifest.json`: `version` y 
 
 | Versión (id que muestra la placa) | Commit del código | sha256 de phosphor.bin | Estado |
 |---|---|---|---|
-| **v1.0.2 (098dd9a)** | `098dd9ae6fc3b762b5fbc14bfbebb77a8cbeb9e7` | `6544d1404e496ecf0b3d8e40911d05fd04ecc234325d82876d71a98729319161` | publicada (carpeta `base/v1.0.2/`) |
+| **v1.0.2 (1e39fb8)** | `1e39fb8f761664349c1d872c855c773899750441` | `176de1c028540e68aa5c8d664c28bbf45c2aa47ed3baa83a7a90626fd96d69ec` | publicada (carpeta `base/v1.0.2/`) |
 | v1.0.0 | varios | — | **retirada**: hubo varias compilaciones con ese mismo número (por eso se versionó); ya no se sirve, queda en git |
 | phosphor v2.0.3 (original) | melihkoray/phosphor v2.0.3 | `c7af9c272d34ed8d867f4389055af5a9afc53471a4559d36d12b8d60b5859aa0` | publicada (carpeta `original/v2.0.3/`), sin modificar |
 
-## Custom v1.0.2 (098dd9a) (carpeta `base/`)
+## Custom v1.0.2 (1e39fb8) (carpeta `base/`)
 
-Compilado del commit `098dd9ae6fc3b762b5fbc14bfbebb77a8cbeb9e7` de este proyecto (basado en phosphor v2.0.3). sha256 de cada parte:
+Compilado del commit `1e39fb8f761664349c1d872c855c773899750441` de este proyecto (basado en phosphor v2.0.3). sha256 de cada parte:
     e17044d825b13752add2a50665e30f4b9810c4609f75f4cb8e26cd2e62d44490  assets.bin
     f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0  boot_app0.bin
     84bb365666003b051f564d04380d0cf5d9d85c420ddafe9fc863071b49e49bfc  bootloader.bin
     e061a8d623fa6d94c12b72bebe90a81c7d7469a8c2c10bb1f480c96531d5dbdb  partitions.bin
-    6544d1404e496ecf0b3d8e40911d05fd04ecc234325d82876d71a98729319161  phosphor.bin
+    176de1c028540e68aa5c8d664c28bbf45c2aa47ed3baa83a7a90626fd96d69ec  phosphor.bin
 
 ## Original v2.0.3
 
