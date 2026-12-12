@@ -944,12 +944,12 @@ void Gadget_Begin(uint16_t *canvas, I2cMasterBus *bus, void (*amp)(bool))
   BootGuard_Stage("ajustes (settings::begin)");
   settings::begin();
   BootGuard_Stage("ajustes listos");
-  prefs.begin("gadget", false);
+  prefs.begin("gadget", BootGuard_Safe());  // el modo seguro lee sin escribir ni migrar preferencias
   px::begin();
-  int old_theme = prefs.isKey("theme") ? prefs.getUChar("theme", 2) : -1;  // pre-1.1 scene colors, migrated once
+  int old_theme = !BootGuard_Safe() && prefs.isKey("theme") ? prefs.getUChar("theme", 2) : -1;  // pre-1.1 scene colors
   theme::begin(old_theme);
-  if (old_theme >= 0) prefs.remove("theme");
-  alarm_on = prefs.getBool("al_on", false);
+  if (!BootGuard_Safe() && old_theme >= 0) prefs.remove("theme");
+  alarm_on = !BootGuard_Safe() && prefs.getBool("al_on", false);
   alarm_h = prefs.getUChar("al_h", 7);
   alarm_m = prefs.getUChar("al_m", 30);
   egg_set_s = constrain(prefs.getUShort("egg", 600), 0, 99 * 60);
@@ -964,7 +964,7 @@ void Gadget_Begin(uint16_t *canvas, I2cMasterBus *bus, void (*amp)(bool))
     }
   }
   hints_seen = prefs.getUInt("hints2", 0);
-  if (prefs.isKey("hints")) {  // before the Tools page the bits counted ring positions: carry them over by page
+  if (!BootGuard_Safe() && prefs.isKey("hints")) {  // before the Tools page the bits counted ring positions: carry them over by page
     static const Mode OLD[] = { Mode::Clock, Mode::Radio, Mode::Weather, Mode::Timer, Mode::Study, Mode::Hourglass,
                                 Mode::Aquarium, Mode::Snow, Mode::Fire, Mode::Sea, Mode::Wave, Mode::Lava, Mode::Settings };
     uint16_t old = prefs.getUShort("hints", 0);

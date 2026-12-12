@@ -201,7 +201,7 @@ void setup()
   BootGuard_Stage("placa lista");
   Preferences prefs;
   prefs.begin("rlcd", true);
-  applyTheme(prefs.getBool("inverted", false));
+  applyTheme(!BootGuard_Safe() && prefs.getBool("inverted", false));
   prefs.end();
   syncClockFromBuild();
   readSensors();
