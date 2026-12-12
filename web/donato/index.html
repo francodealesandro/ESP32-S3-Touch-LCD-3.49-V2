@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Regalo para Donato · instalar</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { font-family: system-ui, sans-serif; background: #0b0f1a; color: #d8e6f2; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.55; }
+    h1 { color: #ff4fd8; letter-spacing: .04em; margin-bottom: .2rem; }
+    h2 { color: #5ef2ff; margin-top: 2rem; }
+    .sub { color: #8aa0b5; margin-top: 0; }
+    code { background: #1a2233; padding: .1rem .35rem; border-radius: 4px; }
+    .caja { background: #121a2b; border: 1px solid #25324d; border-radius: 10px; padding: 1rem 1.2rem; margin: 1rem 0; }
+    .aviso { background: #2a2410; border-color: #6b5a1a; }
+    .volver { display: inline-block; margin-bottom: 1rem; text-decoration: none; font: inherit; font-weight: 600; padding: .5rem 1rem; border-radius: 8px; background: #25324d; color: #d8e6f2; }
+    button { font: inherit; font-weight: 600; padding: .7rem 1.2rem; border-radius: 8px; border: 0; cursor: pointer; }
+    .base button { background: #ff4fd8; color: #1a0a17; }
+    .orig button { background: #5ef2ff; color: #06202a; }
+    a { color: #5ef2ff; }
+    footer { margin-top: 3rem; color: #8aa0b5; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <a class="volver" href="https://esp.fdealesandro.com.ar/">← Volver</a>
+  <h1>🎂 Feliz cumple, Doni: nivel 20 desbloqueado</h1>
+  <p class="sub">Donato, esto es para vos. Lo armé yo, Franco, y te lo dejo acá para que lo instales, lo toques y lo hagas tuyo.</p>
+  <p>Gracias por los consejos del Assassin's Creed, me salvaron varias veces. Te devuelvo la gauchada con algo que se enciende: una pantallita para tu escritorio con tu cumple (tu edad, los días que llevás de partida y cuánto falta para el próximo nivel) y todo lo que trae el proyecto original (reloj, clima, radio y más). Hacelo a tu manera; si te mandás una macana, acá abajo siempre podés volver.</p>
+
+  <h2>Cómo se instala</h2>
+  <ol>
+    <li>Usá <strong>Chrome o Edge en una compu</strong> (con el celu no anda: hace falta Web Serial).</li>
+    <li>Conectá la placa a la compu con un cable <strong>USB-C que pase datos</strong> (no uno de solo carga).</li>
+    <li>Tocá el botón, elegí el puerto de la placa en la ventanita y esperá a que termine. No desconectes nada hasta ver el cartel final.</li>
+  </ol>
+  <p>Si la compu no ve la placa: mantené apretado el botón <code>BOOT</code> de la placa, conectá el cable y soltalo.</p>
+  <p>La placa tiene que ser la <strong>Waveshare ESP32-S3-Touch-LCD-3.49 V2</strong> (la serigrafía dice <code>Rev1.1</code>).</p>
+
+  <div class="caja base">
+    <h2 style="margin-top:0">Custom</h2>
+    <p>Es la que te dejé armada a mano, Doni: en español, con tu pantalla de cumple y su fondo propio en cada estilo. Es tu punto de partida: cuando cambies cosas y quieras empezar de nuevo, volvé acá.</p>
+    <esp-web-install-button manifest="base/manifest.json">
+      <button slot="activate">Instalar Custom</button>
+      <span slot="unsupported">Este navegador no sirve. Abrí esta página en Chrome o Edge desde una compu.</span>
+      <span slot="not-allowed">Esta página tiene que abrirse con https.</span>
+    </esp-web-install-button>
+  </div>
+
+  <div class="caja orig">
+    <h2 style="margin-top:0">Volver a phosphor original</h2>
+    <p>La versión de fábrica del proyecto de Melih Koray (en inglés), tal cual la publicó su autor, sin ningún cambio mío.</p>
+    <esp-web-install-button manifest="original/manifest.json">
+      <button slot="activate">Instalar phosphor original</button>
+      <span slot="unsupported">Este navegador no sirve. Abrí esta página en Chrome o Edge desde una compu.</span>
+      <span slot="not-allowed">Esta página tiene que abrirse con https.</span>
+    </esp-web-install-button>
+  </div>
+
+  <div class="caja aviso">
+    <strong>Tus redes Wi-Fi y tus ajustes se conservan.</strong> Al instalar no se borra la memoria. Si querés dejarlo como recién
+    salido de fábrica, tildá la casilla <em>Borrar dispositivo</em> que aparece en el instalador (esa sí borra todo, también el Wi-Fi).
+  </div>
+
+  <h2>Si algo sale mal</h2>
+  <p>Probá de nuevo con otro cable o con otro puerto USB. Siempre podés volver a instalar Custom. Y si nada anda, mandame un mensaje y lo vemos juntos.</p>
+
+  <h2>Código y licencia</h2>
+  <p>Esto es una versión modificada de <a href="https://github.com/melihkoray/phosphor" rel="noopener">phosphor</a>, de Melih Koray, bajo licencia
+  <a href="LICENSE">GPL-3.0</a>. Los cambios (español, página de cumpleaños, ajustes por defecto) los hice yo con ayuda de mi equipo de IAs.
+  El código está en el repositorio público <a href="https://github.com/francodealesandro/ESP32-S3-Touch-LCD-3.49-V2" rel="noopener">francodealesandro/ESP32-S3-Touch-LCD-3.49-V2</a> (también lo podés pedir a mí).
+  De dónde sale cada archivo: <a href="ORIGEN.md">ORIGEN.md</a>.</p>
+
+  <footer>esp-web-tools 10.5.2 (Apache-2.0), alojado acá mismo, sin servicios externos.</footer>
+  <script type="module" src="vendor/esp-web-tools/install-button.js"></script>
+</body>
+</html>

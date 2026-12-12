@@ -1,0 +1,11 @@
+# Dependencia autoalojada del sitio de instalación (NO se carga desde CDN).
+# tools/build_site.sh baja el tarball, verifica este hash y rechaza si no coincide.
+name=esp-web-tools
+version=10.5.2
+tarball=https://registry.npmjs.org/esp-web-tools/-/esp-web-tools-10.5.2.tgz
+integrity=sha512-i5qsHv1bnrb/9gmKEN7qIaDTMOMy6OctrgFVXStrU2s79erY2Z7IKydveNk0eDhQTarfwyR4eXspOUIF6kYawg==
+license=Apache-2.0
+# NUNCA actualizar automaticamente: cada version nueva = commit nuevo con hash verificado contra npm + aviso a Jarvis.
+# revisado 2026-12-11: sin scripts de instalacion (solo test y prepublishOnly); el dist/web ya viene
+# empaquetado (sin dependencias en runtime); las unicas URLs externas son enlaces visibles en la UI
+# (drivers USB, Home Assistant), no cargas automaticas.
