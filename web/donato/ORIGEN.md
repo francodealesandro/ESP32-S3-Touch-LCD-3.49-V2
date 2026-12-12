@@ -1,12 +1,12 @@
 # Origen de los binarios
 
-- **base (v1.0.0):** compilada del commit `abc93226cd8f309acdda25851d4148f639aac274` de este proyecto (copia privada de phosphor con los cambios de regalo-donato).
+- **Custom (v1.0.0), carpeta base/:** compilada del commit `df1fa6d45f39c0fde30d19e01437cae34895642d` de este proyecto (copia privada de phosphor con los cambios de regalo-donato).
   sha256:
   bfb20d661474c0b31ef9785ef1389c3868804c541d254320a6358d0c3ea39b2c  assets.bin
   f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0  boot_app0.bin
   84bb365666003b051f564d04380d0cf5d9d85c420ddafe9fc863071b49e49bfc  bootloader.bin
   e061a8d623fa6d94c12b72bebe90a81c7d7469a8c2c10bb1f480c96531d5dbdb  partitions.bin
-  9ba87b4ed950f6b9f69d5d64c1a04b1148440e05f7ec9e1c57e8195232bde132  phosphor.bin
+  1264a6421abd5ba7aa3f9e8745331cc29f3db68b6eac07f2f2e46995313b6f05  phosphor.bin
 - **original (v2.0.3):** release oficial de https://github.com/melihkoray/phosphor/releases/tag/v2.0.3, sin modificar.
   Verificado con su `SHA256SUMS.txt` y con `gh attestation verify <archivo> -R melihkoray/phosphor` (salió bien).
   sha256:
