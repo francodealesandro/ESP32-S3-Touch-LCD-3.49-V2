@@ -497,6 +497,7 @@ void Net_Begin(bool force_portal)
   while (!connected && wm.getConfigPortalActive()) {  // ends on a save, a timeout, or when Improv got us online
     wm.process();
     Improv_Poll();
+    board().pollButtons();  // the normal loop has not started yet; keep PWR/BOOT available while setup owns control
     BootGuard_Tick();  // regalo-donato: esperar en el portal también cuenta como arranque estable
     if (Net_Connected() && !Improv_Busy()) {
       wm.stopConfigPortal();

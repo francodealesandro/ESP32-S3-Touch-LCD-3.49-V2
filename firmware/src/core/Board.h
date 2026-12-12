@@ -82,6 +82,8 @@ class Board {
   virtual DateTime now() = 0;
   virtual void setTime(const DateTime &t) = 0;
   virtual Sensors readSensors() = 0;
+  // Button scans may also be needed while setup owns control (for example, inside a Wi-Fi portal).
+  virtual void pollButtons() {}
   virtual bool keyDown() = 0;
 };
 

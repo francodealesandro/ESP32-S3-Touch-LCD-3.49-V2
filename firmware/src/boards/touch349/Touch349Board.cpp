@@ -704,6 +704,12 @@ void Touch349Board::checkButtons(uint32_t now_ms)
   }
 }
 
+// Setup calls this while the captive portal owns control, so the physical buttons remain responsive before loop().
+void Touch349Board::pollButtons()
+{
+  checkButtons(millis());
+}
+
 // A tap on the glass is reported as a short key press; with the screen off the glass does nothing.
 bool Touch349Board::keyDown()
 {
