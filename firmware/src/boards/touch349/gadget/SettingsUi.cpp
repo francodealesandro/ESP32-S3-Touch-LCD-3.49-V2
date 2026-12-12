@@ -520,7 +520,7 @@ void SettingsUi_Draw()
   } else {
     drawValue();
   }
-  text(L("< SWIPE SIDEWAYS: BACK", "< DESLIZA: VOLVER"), PX0, 152, 2, DIM_INK);  // regalo-donato: Volver visible en todas las pantallas de ajustes
+  text(L("< SWIPE SIDEWAYS: BACK", "< DESLIZA: VOLVER"), PX0, 152, 2, theme::current() == theme::AMIGA ? LIT_INK : DIM_INK);  // en Amiga el DIM es azul oscuro sobre azul: ilegible  // regalo-donato: Volver visible en todas las pantallas de ajustes
   noClip();
   if (sel == WIFI && wifiConfirming()) {
     ClockFaces_Banner(L("HOLD AGAIN: FORGET WI-FI + SETUP", "MANTENE DE NUEVO: OLVIDAR WI-FI"));

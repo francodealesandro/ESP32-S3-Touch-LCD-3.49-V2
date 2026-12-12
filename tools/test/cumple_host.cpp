@@ -85,7 +85,7 @@ int main(int argc, char **argv)
         vfd::text(title, 226, 14, 2, vfd::HOT_INK);
         vfd::text(corner, 626 - vfd::textWidth(corner, 2), 14, 2, vfd::DIM_INK);
         for (int i = 0; i < 4; i++) vfd::text(p[i], 226, 46 + i * 28, 2, i == 0 ? vfd::LIT_INK : vfd::DIM_INK);
-        vfd::text("< DESLIZA: VOLVER", 226, 152, 2, vfd::DIM_INK);
+        vfd::text("< DESLIZA: VOLVER", 226, 152, 2, t == 2 ? vfd::LIT_INK : vfd::DIM_INK);
         vfd::rect(206, 0, 1, 172, vfd::GHOST);
         const char *items[] = { "TEMA", "RELOJ", "UNIDADES", "IDIOMA", "ACERCA DE" };
         for (int i = 0; i < 5; i++) vfd::text(items[i], 16, 24 + i * 30, 2, i == 4 ? vfd::HOT_INK : vfd::DIM_INK);
