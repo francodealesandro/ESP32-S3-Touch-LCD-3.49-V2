@@ -10,7 +10,7 @@ const char SETTINGS_PAGE[] PROGMEM = R"HTML(<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Settings</title>
+<title>REGALO DE DONI · Settings</title>
 <style>
 :root {
   --bg: #07100f; --panel: #0d1a19; --line: #1c302e; --ghost: #2a4643;
@@ -73,6 +73,7 @@ button.warn:hover { border-color: var(--hot); color: var(--hot); }
 <main>
   <p><a id="t-back" href="/">← Back</a></p>
   <h1 id="t-title">Settings</h1>
+  <p class="sub" id="fw"></p>
   <p class="sub" id="t-sub">Changes take effect on the device when you press Save.</p>
 
   <section>
@@ -151,6 +152,7 @@ button.warn:hover { border-color: var(--hot); color: var(--hot); }
 
 <script>
 const $ = s => document.querySelector(s);
+fetch('/status').then(r => r.json()).then(j => { $('#fw').textContent = 'REGALO DE DONI · ' + j.fw + ' (' + j.build + ')'; }).catch(() => {});
 let S = { city: '', lat: 0, lon: 0, lang: 'es', h24: '1', unit: 'c', night: '0', hide: '', focus: 25, short: 5, long: 15, groups: [], stations: [] };
 
 const ES = {

@@ -17,7 +17,10 @@ PARTS=(bootloader.bin:0 partitions.bin:32768 boot_app0.bin:57344 phosphor.bin:65
 
 # 1. el build base tiene que ser el de esta versión y la tabla de particiones tiene que ser la del original
 for p in "${PARTS[@]}"; do [ -s "build/out/${p%%:*}" ] || { echo "falta build/out/${p%%:*} (correr tools/build-donato.sh $VERSION)" >&2; exit 1; }; done
-grep -aq "$VERSION" build/out/phosphor.bin || { echo "build/out/phosphor.bin no contiene la versión $VERSION" >&2; exit 1; }
+BUILD_ID="$(cut -d" " -f2 build/out/VERSION)"; [ "$(cut -d" " -f1 build/out/VERSION)" = "$VERSION" ] || { echo "build/out es de otra versión" >&2; exit 1; }
+case "$BUILD_ID" in *-dirty) echo "el build es -dirty: no se publica" >&2; exit 1;; esac
+VID="$VERSION ($BUILD_ID)"   # la cadena que se ve en la placa, en el manifiesto, en la página y en el README
+grep -aqF "$VID" build/out/phosphor.bin || { echo "phosphor.bin no contiene '$VID'" >&2; exit 1; }
 for f in bootloader.bin partitions.bin boot_app0.bin; do
   cmp -s "build/out/$f" "$UP/$f" || { echo "AVISO: $f de Custom difiere del original; revisar antes de publicar (base y original deben compartir particiones)" >&2; }
 done
@@ -42,39 +45,52 @@ jq -e '(.scripts // {}) | (has("preinstall") or has("install") or has("postinsta
 rm -rf "$SITE"; mkdir -p "$SITE/base/$VERSION" "$SITE/original/$UPVER" "$SITE/vendor/esp-web-tools"
 cp "$tmp/package/dist/web/"* "$SITE/vendor/esp-web-tools/"
 cp "$tmp/package/LICENSE" "$SITE/vendor/esp-web-tools/LICENSE"
-cp web/donato-index.html "$SITE/index.html"
+sed -e "s/__VERSION__/$VERSION/g" -e "s/__BUILD__/$BUILD_ID/g" web/donato-index.html > "$SITE/index.html"
 cp LICENSE "$SITE/LICENSE"
 for p in "${PARTS[@]}"; do
   cp "build/out/${p%%:*}" "$SITE/base/$VERSION/"
   cp "$UP/${p%%:*}" "$SITE/original/$UPVER/"
 done
 
-manifest() {  # nombre versión carpeta
+manifest() {  # nombre versión carpeta build
   local parts='[]' p
   for p in "${PARTS[@]}"; do
     parts="$(echo "$parts" | jq -c --arg path "$3/${p%%:*}" --argjson off "${p##*:}" '. + [{path:$path, offset:$off}]')"
   done
   # Por partes, nunca la imagen fusionada: así no se borra NVS (redes Wi-Fi guardadas). La casilla de borrar queda SIN marcar.
-  jq -n --arg n "$1" --arg v "$2" --argjson parts "$parts" '{name:$n, version:$v, new_install_prompt_erase:true, new_install_improv_wait_time:0,
+  jq -n --arg n "$1" --arg v "$2" --arg b "$4" --argjson parts "$parts" '{name:$n, version:$v, build:$b, new_install_prompt_erase:true, new_install_improv_wait_time:0,
     builds:[{chipFamily:"ESP32-S3", parts:$parts}]}'
 }
-manifest "Custom (de Franco para Donato)" "$VERSION" "$VERSION" > "$SITE/base/manifest.json"
-manifest "phosphor original" "$UPVER" "$UPVER" > "$SITE/original/manifest.json"
+manifest "REGALO DE DONI · Custom $VID" "$VERSION" "$VERSION" "$BUILD_ID" > "$SITE/base/manifest.json"
+manifest "phosphor original $UPVER" "$UPVER" "$UPVER" "upstream" > "$SITE/original/manifest.json"
 
-# 5. origen y atribución
-commit="$(git rev-parse HEAD)"
+# 5. origen y atribución: la tabla versión <-> commit <-> sha256 es lo que se compara con lo que muestra la placa
+commit="$(git rev-parse "$BUILD_ID")"
+PSHA="$(sha256sum build/out/phosphor.bin | cut -d" " -f1)"
 cat > "$SITE/ORIGEN.md" <<EOT
-# Origen de los binarios
+# Qué hay publicado y de dónde sale
 
-- **Custom ($VERSION), carpeta base/:** compilada del commit \`$commit\` de este proyecto (copia privada de phosphor con los cambios de regalo-donato).
-  sha256:
-$(cd build/out && sha256sum *.bin | sed 's/^/  /')
-- **original ($UPVER):** release oficial de https://github.com/melihkoray/phosphor/releases/tag/$UPVER, sin modificar.
-  Verificado con su \`SHA256SUMS.txt\` y con \`gh attestation verify <archivo> -R melihkoray/phosphor\` (salió bien).
-  sha256:
-$(cd "$UP" && sha256sum *.bin | sed 's/^/  /')
+La placa muestra la versión y el id de compilación en **Ajustes > Acerca de**, al arrancar y en \`/status\` (\`fw\` y \`build\`). Tiene que
+coincidir con esta tabla y con el manifiesto (\`base/manifest.json\`: \`version\` y \`build\`).
 
-phosphor es de Melih Koray, licencia GPL-3.0. Quien recibe estos binarios puede pedir el código fuente (pedíselo a Franco).
+| Versión (id que muestra la placa) | Commit del código | sha256 de phosphor.bin | Estado |
+|---|---|---|---|
+| **$VID** | \`$commit\` | \`$PSHA\` | publicada (carpeta \`base/$VERSION/\`) |
+| v1.0.0 | varios | — | **retirada**: hubo varias compilaciones con ese mismo número (por eso se versionó); ya no se sirve, queda en git |
+| phosphor $UPVER (original) | melihkoray/phosphor $UPVER | \`$(sha256sum "$UP/phosphor.bin" | cut -d" " -f1)\` | publicada (carpeta \`original/$UPVER/\`), sin modificar |
+
+## Custom $VID (carpeta \`base/\`)
+
+Compilado del commit \`$commit\` de este proyecto (basado en phosphor v2.0.3). sha256 de cada parte:
+$(cd build/out && sha256sum *.bin | sed 's/^/    /')
+
+## Original $UPVER
+
+Release oficial de https://github.com/melihkoray/phosphor/releases/tag/$UPVER, sin modificar. Verificado con su \`SHA256SUMS.txt\` y con
+\`gh attestation verify <archivo> -R melihkoray/phosphor\` (terminó con código 0). sha256 de cada parte:
+$(cd "$UP" && sha256sum *.bin | sed 's/^/    /')
+
+phosphor es de Melih Koray, licencia GPL-3.0. El código fuente está en https://github.com/francodealesandro/ESP32-S3-Touch-LCD-3.49-V2
 EOT
 
 # 6. cabeceras de seguridad, sin listado de carpetas, SHA256SUMS

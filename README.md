@@ -52,8 +52,12 @@ lista es phosphor tal cual.
   | ![CUMPLE en VFD](docs/capturas/VFD-tras-el-cumple.png) | ![CUMPLE en C64](docs/capturas/C64-tras-el-cumple.png) | ![CUMPLE en Amiga](docs/capturas/Amiga-tras-el-cumple.png) | ![CUMPLE en 2600](docs/capturas/2600-tras-el-cumple.png) |
 
   *Son simulaciones hechas en una PC con el código real de la página (`tools/test-cumple.sh`), no fotos de la placa.*
-- **Valores por defecto para Argentina:** ciudad Buenos Aires (solo para el clima y la zona horaria), UTC−3, nombre del equipo `donato`
-  (`donato.local`) y red de configuración `Donato-Setup-XXXX`.
+- **Valores por defecto para Argentina:** ciudad Buenos Aires (solo para el clima y la zona horaria), UTC−3, nombre del equipo `regalo-de-doni`
+  (`regalo-de-doni.local`) y red de configuración `Regalo-de-Doni-XXXX`.
+- **Nombre: REGALO DE DONI** en la pantalla de arranque («REGALO DE DONI · Conectando al Wi-Fi...»), en el portal de configuración Wi-Fi
+  (título y red `Regalo-de-Doni-XXXX`), en el nombre de red del equipo (`regalo-de-doni.local`) y en las páginas web del equipo.
+- **Versión visible:** la versión y el id de compilación (el commit corto) se ven al arrancar, en **Ajustes > Acerca de**, en la pantalla Info y en
+  `GET /status` (`fw` y `build`), y son los mismos que figuran en el manifiesto y en la página de instalación; ver [Versión instalable](#versión-instalable).
 - **Ajustes → Acerca de**, en dos pantallas: la página de actualización (`esp.fdealesandro.com.ar/donato`) con la versión instalada, y este
   repositorio con el crédito a phosphor.
 - **Volver visible:** todas las pantallas de Ajustes muestran `< DESLIZA: VOLVER` (el gesto de deslizar hacia un costado ya existía).
@@ -61,7 +65,7 @@ lista es phosphor tal cual.
 - **Aviso de versión nueva:** una vez por día el equipo consulta `https://esp.fdealesandro.com.ar/donato/base/manifest.json` (en lugar del
   sitio de phosphor) y, si hay una versión más nueva, lo avisa en Acerca de. Nunca instala nada solo.
 - **Página de instalación** propia, en español, con esp-web-tools alojado en el mismo sitio (sin cargar nada de otros servidores).
-- La página web de ajustes (`donato.local/settings`) está en español.
+- La página web de ajustes (`regalo-de-doni.local/settings`) está en español.
 
 ## Zona de juego: tocá la mesa para jugar al 21
 
@@ -155,14 +159,14 @@ V2) y un cable USB-C que pase datos.
 1. Abrí la [página de instalación](https://esp.fdealesandro.com.ar/donato/), conectá la placa con un cable USB-C de datos, apretá
    **Instalar Custom** y elegí **USB JTAG/serial debug unit** en la lista de puertos (`cu.usbmodem…` en Mac, `COMx` en Windows,
    `ttyACM0` en Linux). ¿No sabés cuál es? Desenchufá la placa y volvé a enchufarla: la que reaparece es la placa.
-2. La placa se reinicia y muestra una red Wi-Fi con nombre tipo `Donato-Setup-1A2B` y un código QR. Conectate desde el celu (sin
+2. La placa se reinicia y muestra una red Wi-Fi con nombre tipo `Regalo-de-Doni-1A2B` y un código QR. Conectate desde el celu (sin
    contraseña); se abre una página de configuración. Si no se abre, o el navegador muestra sitios normales, apagá los datos móviles y escribí
    `http://192.168.4.1` en el navegador (si ves un menú, tocá **Configure WiFi**). Elegí tu Wi-Fi de casa (2,4 GHz), escribí la clave,
-   bajá hasta **Device name** (viene como `donato`; si querés, ponele otro nombre corto: es el que vas a escribir en el paso siguiente) y
+   bajá hasta **Device name** (viene como `regalo-de-doni`; si querés, ponele otro nombre corto: es el que vas a escribir en el paso siguiente) y
    tocá **Save**. Anotate el nombre. (¿Lo perdiste? **Ajustes > Wi-Fi** en la placa muestra su dirección IP y un QR de la página de ajustes.)
    Esa página de configuración viene de la librería WiFiManager y está en inglés.
 3. Con el celu de nuevo en tu Wi-Fi de casa (datos móviles otra vez prendidos), abrí `http://<nombre del equipo>.local/settings` con el
-   nombre del paso 2, por ejemplo `http://donato.local/settings`. Si el celu no abre direcciones `.local` (algunos Android), usá la
+   nombre del paso 2, por ejemplo `http://regalo-de-doni.local/settings`. Si el celu no abre direcciones `.local` (algunos Android), usá la
    dirección IP de la placa que figura en **Ajustes > Wi-Fi**. Ahí configurás:
    - **Ciudad:** buscala por nombre; el clima y la zona horaria la siguen.
    - **Idioma:** textos en pantalla en español o en inglés.
@@ -189,10 +193,10 @@ apagar), BOOT cambia el brillo (mantenelo 5 s para olvidar el Wi-Fi y abrir de n
 - **Desapareció el Wi-Fi o la página de configuración:** mantené BOOT 5 segundos. La placa olvida el Wi-Fi guardado y vuelve a abrir la
   configuración hasta que la termines. (Después de un reinicio con un Wi-Fi guardado que falla, se abre sola, pero solo por 3 minutos.)
 - **La página de configuración no se abre, o el navegador muestra sitios normales:** el celu está con datos móviles. Apagalos, seguí conectado
-  a `Donato-Setup-…` («sin internet» es normal) y escribí `http://192.168.4.1` en el navegador.
+  a `Regalo-de-Doni-…` («sin internet» es normal) y escribí `http://192.168.4.1` en el navegador.
 - **Te olvidaste el nombre del equipo:** **Ajustes > Wi-Fi** en la placa muestra la dirección IP y un QR de la página de ajustes. La lista de
   dispositivos conectados de tu router también la tiene.
-- **`donato.local` no abre:** tenés que estar en el mismo Wi-Fi que la placa. Algunos Android no pueden abrir `.local`: usá una compu o la
+- **`regalo-de-doni.local` no abre:** tenés que estar en el mismo Wi-Fi que la placa. Algunos Android no pueden abrir `.local`: usá una compu o la
   dirección IP de la placa.
 - **Una emisora no suena:** usá Probar en la página de ajustes. Se prueban emisoras MP3 y AAC.
 
@@ -251,6 +255,12 @@ firmware ni de la página de instalación.
 - Los binarios de esta versión los compilamos nosotros (no GitHub Actions) y no tienen firma de procedencia propia. Para el release
   **original** v2.0.3 que ofrece nuestra página de instalación, comprobamos el `SHA256SUMS.txt` del release y la verificación de procedencia de
   GitHub (`gh attestation verify`) antes de copiarlo (ver [`web/donato/ORIGEN.md`](web/donato/ORIGEN.md)).
+
+## Versión instalable
+
+<!-- VERSION-INICIO -->
+(se completa al compilar)
+<!-- VERSION-FIN -->
 
 ## Créditos y licencia
 

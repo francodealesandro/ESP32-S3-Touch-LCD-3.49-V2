@@ -508,7 +508,7 @@ void SettingsUi_Draw()
     char corner[8];
     snprintf(corner, sizeof(corner), "%d/2", about_page + 1);
     if (about_page == 0) {
-      String ver = *UpdateCheck_Newer() ? String(L("NEW VERSION: ", "VERSION NUEVA: ")) + UpdateCheck_Newer() : String(L("INSTALLED: ", "INSTALADA: ")) + FW_VERSION;
+      String ver = *UpdateCheck_Newer() ? String(L("NEW VERSION: ", "VERSION NUEVA: ")) + UpdateCheck_Newer() : String(L("INSTALLED: ", "INSTALADA: ")) + FW_ID;
       const char *p[4] = { "esp.fdealesandro.com.ar/donato", ver.c_str(), L("REINSTALL FROM THAT PAGE", "REINSTALA DESDE ESA PAGINA"),
                            L("WI-FI AND SETTINGS KEPT", "SE CONSERVAN WI-FI Y AJUSTES") };
       drawLines(L("UPDATE", "ACTUALIZAR"), p, 4, true, corner);

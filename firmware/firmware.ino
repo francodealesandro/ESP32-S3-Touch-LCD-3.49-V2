@@ -202,11 +202,11 @@ void setup()
   syncClockFromBuild();
   readSensors();
 
-  board().showNotice("Phosphor", "Connecting to Wi-Fi...");
+  board().showNotice("REGALO DE DONI", FW_ID "  ·  Conectando al Wi-Fi...");  // regalo-donato
   Net_Begin(false);
   // Audio starts in its own task: if a codec ever hangs, the screen, HTTP API and OTA keep working.
   xTaskCreatePinnedToCore(audioInitTask, "audio_init", 6144, nullptr, 3, nullptr, 0);
-  Serial.printf("firmware %s on %s, name %s, last reset: %s\n", FW_VERSION, board().model(), state.name.c_str(), Watchdog_ResetReason());
+  Serial.printf("firmware %s on %s, name %s, last reset: %s\n", FW_ID, board().model(), state.name.c_str(), Watchdog_ResetReason());
   Watchdog_Begin();  // after Wi-Fi setup, which may wait for someone at the portal
 }
 

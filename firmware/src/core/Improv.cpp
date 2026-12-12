@@ -14,7 +14,7 @@
 namespace {
 
 // The installer compares this with "name" in docs/manifest.json: equal means "Update" (and no erase question).
-const char FIRMWARE_NAME[] = "Phosphor";
+const char FIRMWARE_NAME[] = "REGALO DE DONI";  // regalo-donato
 const char CHIP_NAME[] = "ESP32-S3";
 
 const uint32_t CONNECT_TIMEOUT_MS = 20000;  // the installer itself gives up after 30 s
