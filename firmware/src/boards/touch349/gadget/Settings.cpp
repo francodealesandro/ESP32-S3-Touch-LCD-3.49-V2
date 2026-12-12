@@ -3,11 +3,13 @@
 
 #include "Settings.h"
 #include <LittleFS.h>
+#include <new>
 #include <Preferences.h>
 #include <esp_littlefs.h>
 #include <esp_partition.h>
 #include "Stations.h"
 #include "../../../core/net.h"
+#include "../../../core/BootGuard.h"  // regalo-donato
 
 namespace settings {
 
@@ -36,7 +38,8 @@ static int applied_off = 0x7fffffff;
 
 static void defaults(Values &v)
 {
-  v = Values();
+  v.~Values();  // regalo-donato: se reconstruye en el lugar; "v = Values()" armaba un temporal de ~1,7 KB en la pila (arranque)
+  new (&v) Values();
   v.n_groups = DEFAULT_GROUP_COUNT;
   for (int i = 0; i < v.n_groups; i++) v.groups[i] = { DEFAULT_GROUPS[i].key, DEFAULT_GROUPS[i].name };
   v.n_stations = min(DEFAULT_STATION_COUNT, MAX_STATIONS);
@@ -206,7 +209,15 @@ static bool isUntouchedPhosphorRadioList(const Values &v)
 
 void begin()
 {
+  // La pila del loop mide 8 KB: nada de objetos Values (unos 1,7 KB cada uno) en este marco. Antes de v1.0.3 acá había tres y el arranque
+  // se pisaba la pila (Guru Meditation en settings::begin). Usamos uno solo, estático.
+  static Values v;
   defaults(cur);
+  if (BootGuard_Safe()) {  // regalo-donato: modo seguro = valores por defecto, sin tocar el archivo ni migrar nada
+    BootGuard_Stage("ajustes: MODO SEGURO, valores por defecto (no se lee ni se escribe el archivo)");
+    fs_ok = false;
+    return;
+  }
   String rescued = rescueOldSettings();  // before the new "ffat" is mounted (and maybe formatted)
   fs_ok = LittleFS.begin(true, "/fs", 5, "ffat");
   if (fs_ok && rescued.length() && !LittleFS.exists(PATH)) {
@@ -224,40 +235,23 @@ void begin()
   if (!f) return;
   String body = f.readString();
   f.close();
-  Values v;
   defaults(v);
   String err;
   if (parse(body, v, err)) {
-    if (isUntouchedPhosphorRadioList(v)) {  // regalo-donato
-      Values d;
-      defaults(d);
-      v.n_groups = d.n_groups, v.n_stations = d.n_stations;
-      for (int i = 0; i < v.n_groups; i++) v.groups[i] = d.groups[i];
-      for (int i = 0; i < v.n_stations; i++) v.stations[i] = d.stations[i];
+    if (isUntouchedPhosphorRadioList(v)) {  // regalo-donato: lista de radios original sin editar -> lista nueva (LOFI + Argentina)
+      BootGuard_Stage("ajustes: migrando la lista de radios original a la nueva");
+      v.n_groups = DEFAULT_GROUP_COUNT;
+      for (int i = 0; i < v.n_groups; i++) v.groups[i] = { DEFAULT_GROUPS[i].key, DEFAULT_GROUPS[i].name };
+      v.n_stations = min(DEFAULT_STATION_COUNT, MAX_STATIONS);
+      for (int i = 0; i < v.n_stations; i++) v.stations[i] = { DEFAULT_STATIONS[i].genre, DEFAULT_STATIONS[i].name, DEFAULT_STATIONS[i].url };
       cur = v;
       save(cur);
     } else {
       cur = v;
     }
+  } else {
+    Serial.printf("settings: bad file (%s), using defaults\n", err.c_str());
   }
-  else Serial.printf("settings: bad file (%s), using defaults\n", err.c_str());
-}
-
-String text() { return serialize(cur); }
-
-bool apply(const String &body, String &err)
-{
-  Values v = cur;
-  if (!parse(body, v, err)) return false;
-  bool moved = fabsf(v.lat - cur.lat) > 0.0001f || fabsf(v.lon - cur.lon) > 0.0001f;
-  cur = v;
-  if (!save(cur)) {
-    err = "could not write the settings file";
-    return false;
-  }
-  if (moved) applied_off = 0x7fffffff;  // new city: take the next offset the weather reports
-  ver++;
-  return true;
 }
 
 uint32_t version() { return ver; }
