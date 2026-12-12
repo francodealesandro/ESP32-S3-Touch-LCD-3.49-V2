@@ -2,3 +2,8 @@ build/
 firmware/secrets.h
 .DS_Store
 *.bin
+.env
+*.env
+node_modules/
+.claude/settings.local.json
+firmware/secrets.h
