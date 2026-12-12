@@ -757,12 +757,12 @@ const char *resultText()
 {
   switch (out) {
     case Out::Blackjack: return L("BLACKJACK!", "BLACKJACK!");
-    case Out::Win: return L("YOU WIN", "KAZANDIN");
-    case Out::DealerBust: return L("DEALER BUSTS", "KASA PATLADI");
-    case Out::Push: return L("PUSH", "BERABERE");
-    case Out::Bust: return L("BUST", "PATLADIN");
-    case Out::DealerBlackjack: return L("DEALER BLACKJACK", "KASADA BLACKJACK");
-    case Out::Lose: return L("DEALER WINS", "KASA KAZANDI");
+    case Out::Win: return L("YOU WIN", "GANASTE");
+    case Out::DealerBust: return L("DEALER BUSTS", "SE PASO LA CASA");
+    case Out::Push: return L("PUSH", "EMPATE");
+    case Out::Bust: return L("BUST", "TE PASASTE");
+    case Out::DealerBlackjack: return L("DEALER BLACKJACK", "BLACKJACK DE LA CASA");
+    case Out::Lose: return L("DEALER WINS", "GANA LA CASA");
     default: return "";
   }
 }
@@ -807,7 +807,7 @@ void drawPips()
 void drawSide(uint32_t now)
 {
   drawScore(SIDE_X + 6, 6, SIDE_W - 12, 4);
-  const char *you = L("YOU", "SEN"), *him = L("HOUSE", "KASA");
+  const char *you = L("YOU", "VOS"), *him = L("HOUSE", "CASA");
   text(you, SIDE_X + 6, 37, 1, DIM_INK);
   text(him, SIDE_X + SIDE_W - 6 - textWidth(him, 1), 37, 1, DIM_INK);
   drawPips();
@@ -818,8 +818,8 @@ void drawSide(uint32_t now)
     button(SIDE_X, BTN_Y0, SIDE_W, big, label, unlocked);
   } else {
     bool mine = ph == Ph::Player && unlocked;
-    button(SIDE_X, BTN_Y0, SIDE_W, BTN_H, L("HIT", "KART"), mine);
-    button(SIDE_X, BTN_Y0 + BTN_PITCH, SIDE_W, BTN_H, L("STAND", "DUR"), mine);
+    button(SIDE_X, BTN_Y0, SIDE_W, BTN_H, L("HIT", "CARTA"), mine);
+    button(SIDE_X, BTN_Y0 + BTN_PITCH, SIDE_W, BTN_H, L("STAND", "BASTA"), mine);
     if (ph == Ph::Player && knock_n == 1) {  // one knock heard: STAND unless a second comes
       uint16_t c = theme::current() == theme::VFD ? HOT : 0xFFFF;
       frame(SIDE_X - 3, BTN_Y0 + BTN_PITCH - 3, SIDE_W + 6, BTN_H + 6, c);
@@ -840,7 +840,7 @@ void drawStartScreen()
 // After the tenth hand: who took the match, and the score.
 void drawOverScreen(uint32_t now)
 {
-  const char *r = p_wins > d_wins ? L("YOU WIN", "KAZANDIN") : (p_wins < d_wins ? L("HOUSE WINS", "KASA KAZANDI") : L("DRAW", "BERABERE"));
+  const char *r = p_wins > d_wins ? L("YOU WIN", "GANASTE") : (p_wins < d_wins ? L("HOUSE WINS", "GANA LA CASA") : L("DRAW", "EMPATE"));
   bool flash = p_wins > d_wins && (int32_t)(now - result_ms) < 2400 && ((now - result_ms) / 200) % 2;
   feltText(r, 112, 4, p_wins > d_wins ? (flash ? HOT_INK : LIT_INK) : (p_wins < d_wins ? HOT_INK : LIT_INK));
   int x0 = DLR_W + 2, w = SIDE_X - 6 - x0;

@@ -415,14 +415,14 @@ static void drawValue()
     }
     case CITY:
       value = city_idx >= 0 ? CITIES[city_idx].name : settings::city().c_str();
-      if (look == Look::Running) note = L("LOOKING UP...", "ARANIYOR...");
+      if (look == Look::Running) note = L("LOOKING UP...", "BUSCANDO...");
       else if (look == Look::Found && millis() - look_done_ms < NOTE_MS) note = L("FOUND BY YOUR IP", "ENCONTRADA POR IP");
       else if (look == Look::Failed && millis() - look_done_ms < NOTE_MS) note = L("NOT FOUND, TRY THE LIST", "NO SE ENCONTRO, ELEGI DE LA LISTA");
       else note = L("TAP THE NAME: FIND ME BY IP", "TOCA EL NOMBRE: BUSCAR POR IP");
       break;
     case CYCLE: {
       int m = SettingsUi_CycleMin();
-      value = m ? String(m) + L(" MIN", " DK") : String(L("OFF", "NO"));
+      value = m ? String(m) + L(" MIN", " MIN") : String(L("OFF", "NO"));
       break;
     }
     case PAGES: {
