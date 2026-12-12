@@ -192,6 +192,18 @@ static String rescueOldSettings()
   return body;
 }
 
+// regalo-donato: una placa que ya guardó los ajustes con la lista de radios original de phosphor SIN haberla tocado pasa a la lista nueva
+// (LOFI + Argentina). Una lista que la persona editó no se toca.
+static bool isUntouchedPhosphorRadioList(const Values &v)
+{
+  static const char *const K[] = { "80S", "SYNTH", "90S", "CHILL", "LOFI", "JAZZ", "TR90" };
+  if (v.n_groups != 7 || v.n_stations < 2) return false;
+  for (int i = 0; i < 7; i++) {
+    if (v.groups[i].key != K[i]) return false;
+  }
+  return v.stations[0].name == "HEART 80S" && v.stations[v.n_stations - 1].name == "RADYO VIVA";
+}
+
 void begin()
 {
   defaults(cur);
@@ -215,7 +227,19 @@ void begin()
   Values v;
   defaults(v);
   String err;
-  if (parse(body, v, err)) cur = v;
+  if (parse(body, v, err)) {
+    if (isUntouchedPhosphorRadioList(v)) {  // regalo-donato
+      Values d;
+      defaults(d);
+      v.n_groups = d.n_groups, v.n_stations = d.n_stations;
+      for (int i = 0; i < v.n_groups; i++) v.groups[i] = d.groups[i];
+      for (int i = 0; i < v.n_stations; i++) v.stations[i] = d.stations[i];
+      cur = v;
+      save(cur);
+    } else {
+      cur = v;
+    }
+  }
   else Serial.printf("settings: bad file (%s), using defaults\n", err.c_str());
 }
 
