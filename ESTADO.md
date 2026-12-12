@@ -1,7 +1,14 @@
 # ESTADO: regalo-donato (leer esto primero si se perdió el contexto)
 
-Actualizado: 2026-12-12 ~18:00 ART, por legion·regalo-donato. Versión actual: **v1.0.2** (ver README, sección «Versión instalable»). Rama de trabajo: `feat/donato-v1.0.2` (el PR #1 ya está mergeado a main).
-Festejo: **hoy 12/12, 19:00 ART**. Prioridad: una versión Custom instalable desde el navegador antes de las 18:00.
+Actualizado: 2026-12-12 17:38 ART, por legion·regalo-donato. Versión preparada: **v1.0.3 (7b53f18)**. Rama: `feat/donato-v1.0.3`, desde `origin/main`; no pusheada ni publicada, pendiente de revisión de Jarvis.
+Festejo: **hoy 12/12, 19:00 ART**. Prioridad: corregir el boot loop y dejar el instalador listo para revisión.
+
+## Incidente v1.0.2 y corrección v1.0.3 (12/12)
+- El log completo confirma `Stack canary watchpoint triggered (loopTask)` y luego `Double exception` durante `settings::begin()` al arrancar.
+- Rebuild de v1.0.2 desde `1e39fb8` y `addr2line`: `Values::Values()` → `settings::defaults()` → `settings::begin()` → `Gadget_Begin()` → `Touch349Board::begin()` → `setup()`. El ELF local reconstruido no tiene el mismo SHA que el reportado por el dispositivo; el ELF original no quedó guardado, así que la decodificación es de esa reconstrucción.
+- Corrección: `settings::begin()` ya no deja objetos grandes `Values` en la pila de `loopTask`; usa almacenamiento estático. El desensamblado con el mismo toolchain muestra que el marco de la función bajó de 5.040 bytes (`entry ... 0x13b0`) en v1.0.2 a 416 (`0x1a0`) en v1.0.3. Se agregó BootGuard: 3 arranques fallidos consecutivos en menos de 60 s activan modo seguro (ajustes por defecto, no migra ni escribe preferencias, no inicia radio/audio/clima/aviso de versión). El test host simuló pánicos, watchdog, estabilidad y encendido en frío.
+- Apagado: PWR mantenido 3 s muestra «APAGANDO…» y abre el enganche; BOOT mantenido entre 3 y 5 s y soltado hace lo mismo. Mantener BOOT 5 s conserva el reset de Wi-Fi. En modo USB se apaga la pantalla y queda el firmware activo; con batería se corta la alimentación al abrir el enganche.
+- `tools/test-bootguard.sh` y `tools/test-cumple.sh` pasan. Build v1.0.3 limpio: app 2.204.238 bytes; `phosphor.bin` SHA-256 `bf2abadc99be0587c8f3aec7ced1ad111368911465f22d367b25617704aad4d3`; ELF SHA-256 `c77e348f70bba0eb7a4ba9651619e37e53eb30db3c14a710b4a113a80fd352da`. Sitio listo localmente en `web/donato/`, no publicado. No se flasheó ni se probó en placa.
 
 ## Autorizaciones y límites (al 12/12)
 - Franco aprobó vía Vision implementar, compilar y dejar todo listo para publicar (aprobación tipo `aprobacion`, hilo `h1212174819-29427`).

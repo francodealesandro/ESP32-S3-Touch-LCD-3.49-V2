@@ -75,7 +75,8 @@ coincidir con esta tabla y con el manifiesto (\`base/manifest.json\`: \`version\
 
 | Versión (id que muestra la placa) | Commit del código | sha256 de phosphor.bin | Estado |
 |---|---|---|---|
-| **$VID** | \`$commit\` | \`$PSHA\` | publicada (carpeta \`base/$VERSION/\`) |
+| **$VID** | \`$commit\` | \`$PSHA\` | lista para revisión de Jarvis; aún no publicada (carpeta \`base/$VERSION/\`) |
+| v1.0.2 (1e39fb8) | \`1e39fb8f761664349c1d872c855c773899750441\` | \`176de1c028540e68aa5c8d664c28bbf45c2aa47ed3baa83a7a90626fd96d69ec\` | **retirada**: bucle de reinicios al arrancar; archivada en \`docs/releases-retired/v1.0.2/\`, no se sirve |
 | v1.0.0 | varios | — | **retirada**: hubo varias compilaciones con ese mismo número (por eso se versionó); ya no se sirve, queda en git |
 | phosphor $UPVER (original) | melihkoray/phosphor $UPVER | \`$(sha256sum "$UP/phosphor.bin" | cut -d" " -f1)\` | publicada (carpeta \`original/$UPVER/\`), sin modificar |
 
