@@ -950,7 +950,7 @@ void Gadget_Begin(uint16_t *canvas, I2cMasterBus *bus, void (*amp)(bool))
   egg_set_s = constrain(prefs.getUShort("egg", 600), 0, 99 * 60);
   Radio_Begin(bus, amp);
   Radio_SetVolume(prefs.getUChar("volume", 30));
-  int st = prefs.getUChar("st2", 6);
+  int st = prefs.getUChar("st2", 0);
   if (st < settings::stationCount()) {
     Radio_Play(st);  // selects it; stop right away, the radio starts silent
     Radio_Stop();

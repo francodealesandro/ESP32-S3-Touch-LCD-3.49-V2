@@ -210,8 +210,8 @@ arduino-cli lib install "U8g2@2.36.18" "WiFiManager@2.0.17" "SensorLib@0.3.1"   
 ```
 
 ```bash
-tools/build-donato.sh v1.0.0          # compila Custom; las partes para flashear quedan en build/out/ (con SHA256SUMS.txt)
-tools/build-site-donato.sh v1.0.0 <carpeta-con-el-release-de-phosphor-v2.0.3>   # arma el sitio estático web/donato/
+tools/build-donato.sh v1.0.2          # compila Custom; las partes para flashear quedan en build/out/ (con SHA256SUMS.txt)
+tools/build-site-donato.sh v1.0.2 <carpeta-con-el-release-de-phosphor-v2.0.3>   # arma el sitio estático web/donato/
 tools/test-cumple.sh                  # pruebas en la PC: cuenta de edad y días, contraste de texto por estilo y capturas
 ```
 
@@ -259,8 +259,17 @@ firmware ni de la página de instalación.
 ## Versión instalable
 
 <!-- VERSION-INICIO -->
-(se completa al compilar)
+**Versión instalable actual: `v1.0.2 (bf094d1)`**. Es exactamente la cadena que muestra la placa (al arrancar, en **Ajustes > Acerca de**, en la
+pantalla Info y en `GET /status`: `fw` + `build`) y la que figura en el manifiesto y en la página de instalación.
+
+| Versión (id en la placa) | Commit del código | sha256 de `phosphor.bin` |
+|---|---|---|
+| **v1.0.2 (bf094d1)** | `bf094d1` | `4d680feff13f16bcd57d4b32cbe94b91bc8053b842394b9490f10acbc65640ab` |
+
+Si lo que ves en la placa no coincide, no es esta versión: reinstalá desde la página. La tabla completa (con el original y las versiones retiradas)
+está en [`web/donato/ORIGEN.md`](web/donato/ORIGEN.md).
 <!-- VERSION-FIN -->
+
 
 ## Créditos y licencia
 
