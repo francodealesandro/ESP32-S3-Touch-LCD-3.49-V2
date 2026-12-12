@@ -5,7 +5,7 @@ coincidir con esta tabla y con el manifiesto (`base/manifest.json`: `version` y 
 
 | Versión (id que muestra la placa) | Commit del código | sha256 de phosphor.bin | Estado |
 |---|---|---|---|
-| **v1.0.3 (7b53f18)** | `7b53f187093153a80f46ba6a61a140901aa3b7ec` | `bf2abadc99be0587c8f3aec7ced1ad111368911465f22d367b25617704aad4d3` | lista para revisión de Jarvis; aún no publicada (carpeta `base/v1.0.3/`) |
+| **v1.0.3 (7b53f18)** | `7b53f187093153a80f46ba6a61a140901aa3b7ec` | `bf2abadc99be0587c8f3aec7ced1ad111368911465f22d367b25617704aad4d3` | publicada 2026-12-12 por pedido de Franco; sin prueba en placa y sin revisión de Jarvis (carpeta `base/v1.0.3/`) |
 | v1.0.2 (1e39fb8) | `1e39fb8f761664349c1d872c855c773899750441` | `176de1c028540e68aa5c8d664c28bbf45c2aa47ed3baa83a7a90626fd96d69ec` | **retirada**: bucle de reinicios al arrancar; archivada en `docs/releases-retired/v1.0.2/`, no se sirve |
 | v1.0.0 | varios | — | **retirada**: hubo varias compilaciones con ese mismo número (por eso se versionó); ya no se sirve, queda en git |
 | phosphor v2.0.3 (original) | melihkoray/phosphor v2.0.3 | `c7af9c272d34ed8d867f4389055af5a9afc53471a4559d36d12b8d60b5859aa0` | publicada (carpeta `original/v2.0.3/`), sin modificar |
