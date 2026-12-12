@@ -254,6 +254,23 @@ void begin()
   }
 }
 
+String text() { return serialize(cur); }
+
+bool apply(const String &body, String &err)
+{
+  Values v = cur;
+  if (!parse(body, v, err)) return false;
+  bool moved = fabsf(v.lat - cur.lat) > 0.0001f || fabsf(v.lon - cur.lon) > 0.0001f;
+  cur = v;
+  if (!save(cur)) {
+    err = "could not write the settings file";
+    return false;
+  }
+  if (moved) applied_off = 0x7fffffff;  // new city: take the next offset the weather reports
+  ver++;
+  return true;
+}
+
 uint32_t version() { return ver; }
 bool es() { return cur.es; }
 bool h24() { return cur.h24; }
