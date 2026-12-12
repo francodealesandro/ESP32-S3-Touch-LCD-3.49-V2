@@ -1,14 +1,12 @@
 e57f1c320b8cf8798a7d2ff83a6f9e06a33a03585f6e065fea97f1d86db84052  ./LICENSE
 0d417689aeb5199794e81e2ab68c8605951285ab5b8ceff477b634be9122f2b7  ./ORIGEN.md
 eecf2bacc8245ae09f3e7525fa9654bc302befc2a447647af801a61b72de7959  ./base/index.html
-406c16d5711e34028497aa13b76d7e4da170af32353e7f0e574df6c48825bc5a  ./base/manifest.json
 bfb20d661474c0b31ef9785ef1389c3868804c541d254320a6358d0c3ea39b2c  ./base/v1.0.0/assets.bin
 f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0  ./base/v1.0.0/boot_app0.bin
 84bb365666003b051f564d04380d0cf5d9d85c420ddafe9fc863071b49e49bfc  ./base/v1.0.0/bootloader.bin
 eecf2bacc8245ae09f3e7525fa9654bc302befc2a447647af801a61b72de7959  ./base/v1.0.0/index.html
 e061a8d623fa6d94c12b72bebe90a81c7d7469a8c2c10bb1f480c96531d5dbdb  ./base/v1.0.0/partitions.bin
 9ba87b4ed950f6b9f69d5d64c1a04b1148440e05f7ec9e1c57e8195232bde132  ./base/v1.0.0/phosphor.bin
-d5d56808ef357ad066760d6f5b6ede1b7cf2840daab1677d186bc8ca6891b7c5  ./index.html
 eecf2bacc8245ae09f3e7525fa9654bc302befc2a447647af801a61b72de7959  ./original/index.html
 f8e3182640fc444f387e26eb0aea698b5454489c5411698091672d8c86e7115d  ./original/manifest.json
 1c468593bacde4b50524c1b9acf01115c2deec3b549bcba9d47db79d6536e07b  ./original/v2.0.3/assets.bin
@@ -44,3 +42,5 @@ a7f6dcca6c5877a1089edcdc6295e4790066144a586e2d55a1632d0c45de3acd  ./vendor/esp-w
 a24fbcd4455cddf8813db5498307e26f0212e04ca13dacef7afc1db1d142b921  ./vendor/esp-web-tools/port-3AmrEwYL.js
 07726c7af52ea64ae1a58472f6500509d2b6bac8456daa04e4ec8edd6c7ed814  ./vendor/esp-web-tools/styles-BiOOVrm2.js
 eecf2bacc8245ae09f3e7525fa9654bc302befc2a447647af801a61b72de7959  ./vendor/index.html
+eb53d45ba1f3862d2c2899980bbd08bf96c4cfec75f3360adabc9bef82dddbea  ./base/manifest.json
+c62bd3b480b87c298b8e5612d78f38b49c4252eca1fbe2481041290c23f916b3  ./index.html

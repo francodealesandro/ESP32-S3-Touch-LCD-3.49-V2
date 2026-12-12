@@ -58,7 +58,7 @@ manifest() {  # nombre versión carpeta
   jq -n --arg n "$1" --arg v "$2" --argjson parts "$parts" '{name:$n, version:$v, new_install_prompt_erase:true, new_install_improv_wait_time:0,
     builds:[{chipFamily:"ESP32-S3", parts:$parts}]}'
 }
-manifest "Regalo para Donato (base)" "$VERSION" "$VERSION" > "$SITE/base/manifest.json"
+manifest "Custom (de Franco para Donato)" "$VERSION" "$VERSION" > "$SITE/base/manifest.json"
 manifest "phosphor original" "$UPVER" "$UPVER" > "$SITE/original/manifest.json"
 
 # 5. origen y atribución
