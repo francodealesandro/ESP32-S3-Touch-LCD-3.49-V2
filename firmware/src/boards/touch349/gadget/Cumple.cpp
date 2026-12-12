@@ -151,7 +151,7 @@ void Cumple_Draw(const DateTime &now)
   snprintf(buf, sizeof(buf), "%s:", m.quien);
   text(buf, X, 68, 2, 2, Ink{ HOT, NONE, GHOST });
   char lines[3][48];
-  int n = envolver(m.texto, 37, lines, 3);
+  int n = envolver(m.texto, 36, lines, 3);
   for (int i = 0; i < n; i++) text(lines[i], X, 86 + i * 17, 2, 2, DIM_INK);
 
   // Barra de XP hasta el próximo cumple.
