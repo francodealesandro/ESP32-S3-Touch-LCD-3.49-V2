@@ -1,3 +1,4 @@
+// regalo-donato: modificado (español rioplatense, página CUMPLE, valores por defecto de Argentina) respecto de phosphor v2.0.3
 #ifdef BOARD_TOUCH349
 
 #include "Gadget.h"
@@ -14,6 +15,7 @@
 #include "Fishtank.h"
 #include "Forecast.h"
 #include "Hourglass.h"
+#include "Cumple.h"  // regalo-donato
 #include "Lava.h"
 #include "Motion.h"
 #include "Px.h"
@@ -44,21 +46,22 @@ struct PageInfo {
   bool can_hide;
 };
 static const PageInfo PAGES[] = {
-  { Mode::Clock, "clock", "CLOCK", "SAAT", false },
-  { Mode::Radio, "radio", "RADIO", "RADYO", true },
-  { Mode::Weather, "weather", "WEATHER", "HAVA DURUMU", true },
-  { Mode::Timer, "timer", "TIMER", "SAYAÇ", true },
-  { Mode::Study, "study", "FOCUS", "ODAK", true },
-  { Mode::Hourglass, "hourglass", "HOURGLASS", "KUM SAATİ", true },
-  { Mode::Aquarium, "aquarium", "FISH TANK", "AKVARYUM", true },
-  { Mode::Snow, "snow", "SNOW", "KAR", true },
-  { Mode::Fire, "fire", "FIREPLACE", "ŞÖMİNE", true },
-  { Mode::Sea, "sea", "LIGHTHOUSE", "FENER", true },
-  { Mode::Wave, "wave", "SHIP", "GEMİ", true },
-  { Mode::Lava, "lava", "LAVA LAMP", "LAV LAMBASI", true },
-  { Mode::Tools, "tools", "TOOLS", "ARAÇLAR", true },
-  { Mode::Play, "play", "PLAY", "OYUN", true },
-  { Mode::Settings, "settings", "SETTINGS", "AYARLAR", false },
+  { Mode::Clock, "clock", "CLOCK", "RELOJ", false },
+  { Mode::Cumple, "cumple", "BIRTHDAY", "CUMPLE", true },  // regalo-donato
+  { Mode::Radio, "radio", "RADIO", "RADIO", true },
+  { Mode::Weather, "weather", "WEATHER", "CLIMA", true },
+  { Mode::Timer, "timer", "TIMER", "TEMPORIZADOR", true },
+  { Mode::Study, "study", "FOCUS", "ENFOQUE", true },
+  { Mode::Hourglass, "hourglass", "HOURGLASS", "RELOJ DE ARENA", true },
+  { Mode::Aquarium, "aquarium", "FISH TANK", "PECERA", true },
+  { Mode::Snow, "snow", "SNOW", "NIEVE", true },
+  { Mode::Fire, "fire", "FIREPLACE", "HOGAR", true },
+  { Mode::Sea, "sea", "LIGHTHOUSE", "FARO", true },
+  { Mode::Wave, "wave", "SHIP", "BARCO", true },
+  { Mode::Lava, "lava", "LAVA LAMP", "LAMPARA DE LAVA", true },
+  { Mode::Tools, "tools", "TOOLS", "HERRAMIENTAS", true },
+  { Mode::Play, "play", "PLAY", "JUEGOS", true },
+  { Mode::Settings, "settings", "SETTINGS", "AJUSTES", false },
 };
 static constexpr int PAGE_COUNT = sizeof(PAGES) / sizeof(PAGES[0]);
 
@@ -71,25 +74,25 @@ static bool pageInRing(int i)
 }
 static bool pageListed(const PageInfo &p) { return (p.mode != Mode::Play && p.mode != Mode::Tools) || Apps_Count(p.mode) > 0; }
 
-static const char *const WEEKDAYS_TR[] = { "PAZ", "PZT", "SAL", "ÇAR", "PER", "CUM", "CMT" };
+static const char *const WEEKDAYS_TR[] = { "DOM", "LUN", "MAR", "MIE", "JUE", "VIE", "SAB" };
 static const char *const WEEKDAYS_EN[] = { "SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT" };
-static const char *const MONTHS_TR[] = { "OCAK", "ŞUBAT", "MART", "NİSAN", "MAYIS", "HAZİRAN",
-                                      "TEMMUZ", "AĞUSTOS", "EYLÜL", "EKİM", "KASIM", "ARALIK" };
+static const char *const MONTHS_TR[] = { "ENE", "FEB", "MAR", "ABR", "MAY", "JUN",
+                                      "JUL", "AGO", "SEP", "OCT", "NOV", "DIC" };
 static const char *const MONTHS_EN[] = { "JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC" };
-static const char *const WEEKDAYS_LONG_TR[] = { "Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi" };
+static const char *const WEEKDAYS_LONG_TR[] = { "Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado" };
 static const char *const WEEKDAYS_LONG_EN[] = { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" };
 static const char *weekdayName(int d, bool long_name = false)
 {
   d = constrain(d, 0, 6);
-  if (long_name) return (settings::tr() ? WEEKDAYS_LONG_TR : WEEKDAYS_LONG_EN)[d];
-  return (settings::tr() ? WEEKDAYS_TR : WEEKDAYS_EN)[d];
+  if (long_name) return (settings::es() ? WEEKDAYS_LONG_TR : WEEKDAYS_LONG_EN)[d];
+  return (settings::es() ? WEEKDAYS_TR : WEEKDAYS_EN)[d];
 }
-static const char *monthName(int m) { return (settings::tr() ? MONTHS_TR : MONTHS_EN)[constrain(m, 1, 12) - 1]; }
+static const char *monthName(int m) { return (settings::es() ? MONTHS_TR : MONTHS_EN)[constrain(m, 1, 12) - 1]; }
 // For the long date of the machine themes, whose fonts have lower case ("Saturday 21 Nov").
-static const char *const MONTHS_TITLE_TR[] = { "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
-                                             "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık" };
+static const char *const MONTHS_TITLE_TR[] = { "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+                                             "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre" };
 static const char *const MONTHS_TITLE_EN[] = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
-static const char *monthTitle(int m) { return (settings::tr() ? MONTHS_TITLE_TR : MONTHS_TITLE_EN)[constrain(m, 1, 12) - 1]; }
+static const char *monthTitle(int m) { return (settings::es() ? MONTHS_TITLE_TR : MONTHS_TITLE_EN)[constrain(m, 1, 12) - 1]; }
 
 // Alarm
 static bool alarm_on = false;
@@ -110,7 +113,7 @@ static String banner;
 static uint32_t banner_until_ms = 0;
 static void showBanner(const char *en, const char *tr, uint32_t ms)
 {
-  banner = settings::tr() ? tr : en;
+  banner = settings::es() ? tr : en;
   banner_until_ms = millis() + ms;
   state.dirty = true;
 }
@@ -124,21 +127,22 @@ struct Hint {
   const char *en, *tr;  // same wording as the Settings > Help pages
 };
 static const Hint HINTS[] = {
-  { Mode::Clock, "TAP THE BELL: ALARM ON/OFF", "ZİLE DOKUN: ALARM AÇ/KAPA" },
-  { Mode::Radio, "TAP: PLAY / STOP", "DOKUN: ÇAL / DURDUR" },
-  { Mode::Weather, "SWIPE LEFT/RIGHT: NEXT PAGE", "SAĞA/SOLA KAYDIR: SAYFA" },
-  { Mode::Timer, "TAP: START / PAUSE", "DOKUN: BAŞLAT / DURAKLAT" },
-  { Mode::Study, "TAP: START / PAUSE", "DOKUN: BAŞLAT / DURAKLAT" },
-  { Mode::Hourglass, "HOURGLASS: TILT TO POUR", "KUM SAATİ: EĞ, KUM AKSIN" },
-  { Mode::Aquarium, "FISH TANK: TAP TO FEED", "AKVARYUM: DOKUN, YEM AT" },
-  { Mode::Snow, "SNOW: TAP OR SHAKE TO STIR", "KAR: DOKUN YA DA SALLA" },
-  { Mode::Fire, "FIREPLACE: TAP, CAT WAKES", "ŞÖMİNE: DOKUN, KEDİ UYANSIN" },
-  { Mode::Sea, "LIGHTHOUSE: TAP, BIG WAVE", "FENER: DOKUN, BÜYÜK DALGA" },
-  { Mode::Wave, "SHIP: TAP THE WATER", "GEMİ: SUYA DOKUN" },
-  { Mode::Lava, "LAVA LAMP: TAP, NEW COLORS", "LAV LAMBASI: DOKUN, YENİ RENK" },
-  { Mode::Tools, "TOOLS: TAP A TILE TO OPEN IT", "ARAÇLAR: DOKUN, AÇILSIN" },
-  { Mode::Play, "PLAY: TAP A TILE TO OPEN IT", "OYUN: DOKUN, AÇILSIN" },
-  { Mode::Settings, "SWIPE UP/DOWN: PICK AN ITEM", "YUKARI/AŞAĞI KAYDIR: SEÇ" },
+  { Mode::Clock, "TAP THE BELL: ALARM ON/OFF", "TOCA LA CAMPANA: ALARMA SI/NO" },
+  { Mode::Radio, "TAP: PLAY / STOP", "TOCA: PLAY / STOP" },
+  { Mode::Weather, "SWIPE LEFT/RIGHT: NEXT PAGE", "DESLIZA: OTRA PAGINA" },
+  { Mode::Timer, "TAP: START / PAUSE", "TOCA: INICIAR / PAUSA" },
+  { Mode::Study, "TAP: START / PAUSE", "TOCA: INICIAR / PAUSA" },
+  { Mode::Hourglass, "HOURGLASS: TILT TO POUR", "RELOJ DE ARENA: INCLINA" },
+  { Mode::Aquarium, "FISH TANK: TAP TO FEED", "PECERA: TOCA PARA DAR DE COMER" },
+  { Mode::Snow, "SNOW: TAP OR SHAKE TO STIR", "NIEVE: TOCA O SACUDE" },
+  { Mode::Fire, "FIREPLACE: TAP, CAT WAKES", "HOGAR: TOCA, DESPIERTA EL GATO" },
+  { Mode::Sea, "LIGHTHOUSE: TAP, BIG WAVE", "FARO: TOCA, OLA GRANDE" },
+  { Mode::Wave, "SHIP: TAP THE WATER", "BARCO: TOCA EL AGUA" },
+  { Mode::Lava, "LAVA LAMP: TAP, NEW COLORS", "LAVA: TOCA, NUEVOS COLORES" },
+  { Mode::Tools, "TOOLS: TAP A TILE TO OPEN IT", "HERRAMIENTAS: TOCA UN MOSAICO" },
+  { Mode::Play, "PLAY: TAP A TILE TO OPEN IT", "JUEGOS: TOCA UN MOSAICO" },
+  { Mode::Cumple, "TAP: NEXT MESSAGE", "TOCA: OTRO MENSAJE" },
+  { Mode::Settings, "SWIPE UP/DOWN: PICK AN ITEM", "DESLIZA ARRIBA/ABAJO: ELEGIR" },
 };
 static uint32_t hints_seen = 0;
 #define HINT_MS 3000
@@ -372,7 +376,7 @@ static void drawClock(const DateTime &now)
     String date = String(now.day) + " " + monthName(now.month);
     ClockFace face = { hhmm(now), String(weekdayName(wd)) + " " + date,
                        String(weekdayName(wd, true)) + " " + String(now.day) + " " + monthTitle(now.month),
-                       ringing ? String(L("WAKE UP!", "UYAN!")) : two(alarm_h) + ":" + two(alarm_m),
+                       ringing ? String(L("WAKE UP!", "DESPERTA!")) : two(alarm_h) + ":" + two(alarm_m),
                        alarm_on && (!ringing || blinkOn(300)), ringing, now.second % 2 == 0, state.batt_pct, state.charging,
                        String(weekdayName(wd, true)), String(weekdayName(wd)), date,
                        settings::h24() ? "24H" : now.hour < 12 ? "AM" : "PM",
@@ -406,9 +410,9 @@ static void drawClock(const DateTime &now)
   if (*UpdateCheck_Newer()) {  // a newer release exists (Settings > About has the details)
     static const char *const ARROW[] = { "..#..", ".###.", "#.#.#", "..#..", "..#.." };
     sprite(ARROW, 5, 412, 88, 2, HOT);
-    text(L("NEW", "YENİ"), 428, 88, 2, DIM_INK);
+    text(L("NEW", "NUEVA"), 428, 88, 2, DIM_INK);
   }
-  text(ringing ? L("WAKE UP!", "UYAN!") : "ALARM", 512, 96, 2, alarm_lit ? HOT_INK : GHOST_INK);
+  text(ringing ? L("WAKE UP!", "DESPERTA!") : "ALARM", 512, 96, 2, alarm_lit ? HOT_INK : GHOST_INK);
   String at = two(alarm_h) + ":" + two(alarm_m);
   seg(at.c_str(), 492, 120, 24, 40, 5, 5, alarm_on ? HOT_INK : Ink{ DIM });
   drawBatteryBadge(now);
@@ -417,7 +421,7 @@ static void drawClock(const DateTime &now)
 static void drawVolumeBar(int x, int y)
 {
   int v = Radio_Volume();
-  int end = text(L("VOL", "SES"), x, y, 2, LIT_INK) + 10;
+  int end = text(L("VOL", "VOL"), x, y, 2, LIT_INK) + 10;
   for (int i = 0; i < 20; i++) {
     bool on = v >= (i + 1) * 5;
     if (on) rect(end + i * 12 - 1, y - 1, 10, 16, HALO);
@@ -445,14 +449,14 @@ static void drawRadio(const DateTime &now)
     f.playing = rs == RadioState::Playing; f.failed = rs == RadioState::Failed;
     f.station_index = st; f.station_count = settings::stationCount();
     f.show_volume = volume_shown_ms && millis() - volume_shown_ms < VOLUME_SHOW_MS;
-    f.volume = Radio_Volume(); f.volume_label = L("VOL", "SES");
+    f.volume = Radio_Volume(); f.volume_label = L("VOL", "VOL");
     f.group = s.group; f.groups = settings::groupCount();
     for (int i = 0; i < f.groups; i++) { f.genres[i] = settings::group(i).key; f.genres[i].toUpperCase(); }
     switch (rs) {
-      case RadioState::Off: f.line = L("STOPPED: TAP TO PLAY", "DURDU · DOKUN: ÇAL"); break;  // 20 machine cells fit beside the companion
-      case RadioState::Connecting: f.line = String(L("CONNECTING", "BAĞLANIYOR")) + String("...").substring(0, (millis() / 400) % 4); break;
-      case RadioState::Failed: f.line = L("NO SIGNAL: TAP AGAIN", "BAĞLANAMADI · DOKUN"); break;
-      case RadioState::Playing: f.line = Radio_Title(); if (!f.line.length()) f.line = L("LIVE", "CANLI YAYIN"); break;
+      case RadioState::Off: f.line = L("STOPPED: TAP TO PLAY", "PARADO · TOCA: PLAY"); break;  // 20 machine cells fit beside the companion
+      case RadioState::Connecting: f.line = String(L("CONNECTING", "CONECTANDO")) + String("...").substring(0, (millis() / 400) % 4); break;
+      case RadioState::Failed: f.line = L("NO SIGNAL: TAP AGAIN", "SIN SENAL · TOCA"); break;
+      case RadioState::Playing: f.line = Radio_Title(); if (!f.line.length()) f.line = L("LIVE", "EN VIVO"); break;
     }
     radio_world = true;
     RadioFaces_Draw(f);
@@ -477,15 +481,15 @@ static void drawRadio(const DateTime &now)
     String line;
     Ink ink = DIM_INK;
     switch (rs) {
-      case RadioState::Off: line = L("STOPPED · TAP TO PLAY", "DURDU · ÇALMAK İÇİN DOKUN"); break;
-      case RadioState::Connecting: line = String(L("CONNECTING", "BAĞLANIYOR")) + String("...").substring(0, (millis() / 400) % 4); break;
+      case RadioState::Off: line = L("STOPPED · TAP TO PLAY", "PARADO · TOCA PARA ESCUCHAR"); break;
+      case RadioState::Connecting: line = String(L("CONNECTING", "CONECTANDO")) + String("...").substring(0, (millis() / 400) % 4); break;
       case RadioState::Failed:
-        line = L("NO SIGNAL · TAP TO RETRY", "BAĞLANAMADI · TEKRAR DOKUN");
+        line = L("NO SIGNAL · TAP TO RETRY", "SIN SENAL · TOCA DE NUEVO");
         ink = HOT_INK;
         break;
       case RadioState::Playing:
         line = Radio_Title();
-        if (!line.length()) line = L("LIVE", "CANLI YAYIN");
+        if (!line.length()) line = L("LIVE", "EN VIVO");
         break;
     }
     int w = textWidth(line.c_str(), 2), box = right + 12 - 16;
@@ -811,7 +815,7 @@ static void drawWeather()
   if (theme::current() != theme::VFD) {
     WeatherFace f;
     f.weather = w; f.day = sky_force >= 0 ? !sky_night : w.day; f.sky = sky_force >= 0 ? (Sky)sky_force : w.valid ? w.sky : Sky::Unknown;
-    f.condition = f.sky != Sky::Unknown ? Weather_SkyName(f.sky) : L("WAIT", "BEKLE");
+    f.condition = f.sky != Sky::Unknown ? Weather_SkyName(f.sky) : L("WAIT", "ESPERA");
     for (int i = 0; i < 3; i++) f.days[i] = weekdayName(w.next[i].weekday);
     WeatherFaces_Draw(f);
     return;
@@ -833,19 +837,19 @@ static void drawWeather()
 
   Sky s = sky_force >= 0 ? (Sky)sky_force : w.valid ? w.sky : Sky::Unknown;
   bool day = sky_force >= 0 ? !sky_night : w.day;
-  const char *cond = s != Sky::Unknown ? Weather_SkyName(s) : L("WAIT", "BEKLE");
-  String hum = settings::tr() ? "%" + String(w.humidity) : String(w.humidity) + "%";
+  const char *cond = s != Sky::Unknown ? Weather_SkyName(s) : L("WAIT", "ESPERA");
+  String hum = settings::es() ? "%" + String(w.humidity) : String(w.humidity) + "%";
   if (glyphCount(cond) <= 6) {
     // short sky name in big letters, humidity and wind beside it
     text(cond, 20, 132, 3, 2, LIT_INK);
     if (w.valid) {
-      text((String(L("HUM ", "NEM ")) + hum).c_str(), 140, 126, 2, DIM_INK);
-      text((String(L("WIND ", "RÜZGAR ")) + String(w.wind)).c_str(), 140, 150, 2, DIM_INK);
+      text((String(L("HUM ", "HUM ")) + hum).c_str(), 140, 126, 2, DIM_INK);
+      text((String(L("WIND ", "VIENTO ")) + String(w.wind)).c_str(), 140, 150, 2, DIM_INK);
     }
   } else {
     // long name ("PARTLY CLOUDY") takes the line; humidity and wind go under it
     text(cond, 20, 126, 2, LIT_INK);
-    if (w.valid) text((hum + "  " + String(w.wind) + (settings::fahrenheit() ? " MPH" : L(" KM/H", " KM/SA"))).c_str(), 20, 150, 2, DIM_INK);
+    if (w.valid) text((hum + "  " + String(w.wind) + (settings::fahrenheit() ? " MPH" : L(" KM/H", " KM/H"))).c_str(), 20, 150, 2, DIM_INK);
   }
 
   drawSky(s, day);
@@ -861,7 +865,7 @@ static void drawWeather()
 }
 
 static const int8_t COUNT_STEPS[] = { -1, 1, 5, 10 };
-static const char *const COUNT_LABELS_TR[] = { "-1 DK", "+1 DK", "+5 DK", "+10 DK", "SIFIR" };
+static const char *const COUNT_LABELS_TR[] = { "-1 MIN", "+1 MIN", "+5 MIN", "+10 MIN", "CERO" };
 static const char *const COUNT_LABELS_EN[] = { "-1 MIN", "+1 MIN", "+5 MIN", "+10 MIN", "RESET" };
 
 static void drawTimer()
@@ -877,34 +881,34 @@ static void drawTimer()
   if (theme::current() != theme::VFD) {
     TimerFace f;
     f.digits = digits;
-    f.title = L("TIMER", "SAYAÇ");
+    f.title = L("TIMER", "TEMPORIZADOR");
     f.launch_ms = done ? millis() - egg_done_ms : 0;
-    f.setting = String(L("SET ", "AYAR ")) + mss(egg_set_s);
+    f.setting = String(L("SET ", "AJUSTE ")) + mss(egg_set_s);
     f.running = running; f.paused = phase == Phase::Paused; f.done = done;
     f.visible = show && (!done || blinkOn(300));
-    f.state = running ? L("RUNNING", "SAYIYOR") : f.paused ? L("PAUSED", "DURDU") :
-              done ? L("TIME'S UP!", "SÜRE DOLDU!") : egg_set_s ? L("TAP: START", "DOKUN: BAŞLA") : L("PICK A TIME", "SÜRE SEÇ");
+    f.state = running ? L("RUNNING", "CONTANDO") : f.paused ? L("PAUSED", "PAUSA") :
+              done ? L("TIME'S UP!", "SE ACABO!") : egg_set_s ? L("TAP: START", "TOCA: INICIAR") : L("PICK A TIME", "ELEGI TIEMPO");
     int32_t total = max<int32_t>(1, egg_set_s * 1000);
     f.progress = phase == Phase::Idle ? 0 : done ? 604 : constrain((int)(604 * (1 - (float)eggLeftMs()/total)),0,604);
-    for (int i=0;i<5;i++) f.buttons[i] = (settings::tr() ? COUNT_LABELS_TR : COUNT_LABELS_EN)[i];
+    for (int i=0;i<5;i++) f.buttons[i] = (settings::es() ? COUNT_LABELS_TR : COUNT_LABELS_EN)[i];
     if (TimerFaces_Draw(f)) return;
   }
   clear();
   seg(digits.c_str(), 20, 12, 70, 100, 12, 12, big);
   Rocket_Draw(done, done ? millis() - egg_done_ms : 0);
 
-  text(L("TIMER", "SAYAÇ"), 470, 16, 3, 2, LIT_INK);
-  text((String(L("SET ", "AYAR ")) + mss(egg_set_s)).c_str(), 470, 50, 2, DIM_INK);
-  const char *l1 = egg_set_s ? L("TAP: START", "DOKUN: BAŞLA") : L("PICK A TIME", "SÜRE SEÇ");
+  text(L("TIMER", "TEMPORIZADOR"), 470, 16, 3, 2, LIT_INK);
+  text((String(L("SET ", "AJUSTE ")) + mss(egg_set_s)).c_str(), 470, 50, 2, DIM_INK);
+  const char *l1 = egg_set_s ? L("TAP: START", "TOCA: INICIAR") : L("PICK A TIME", "ELEGI TIEMPO");
   Ink ink = GHOST_INK;
   if (running) {
-    l1 = L("RUNNING", "SAYIYOR");
+    l1 = L("RUNNING", "CONTANDO");
     ink = LIT_INK;
   } else if (phase == Phase::Paused) {
-    l1 = L("PAUSED", "DURDU");
+    l1 = L("PAUSED", "PAUSA");
     ink = DIM_INK;
   } else if (done) {
-    l1 = L("TIME'S UP!", "SÜRE DOLDU!");
+    l1 = L("TIME'S UP!", "SE ACABO!");
     ink = HOT_INK;
   }
   text(l1, 470, 84, 2, ink);
@@ -920,7 +924,7 @@ static void drawTimer()
 
   for (int i = 0; i < 5; i++) {
     int x = 16 + i * 122;
-    const char *n = (settings::tr() ? COUNT_LABELS_TR : COUNT_LABELS_EN)[i];
+    const char *n = (settings::es() ? COUNT_LABELS_TR : COUNT_LABELS_EN)[i];
     frame(x, 136, 116, 28, i == 4 ? GHOST : DIM);
     text(n, x + 58 - textWidth(n, 2) / 2, 143, 2, i == 4 ? DIM_INK : LIT_INK);
   }
@@ -1063,7 +1067,7 @@ static void dimTick(const DateTime &now)
              millis() > 30000 && !ringing && !bannerOn() && board().displayOn() != 0) {
     lowbatt_armed = false;  // one question per battery session
     banner_prompt = true;
-    showBanner("LOW BATTERY: DIM SCREEN? TAP = YES", "PİL AZ: EKRAN KISILSIN MI? DOKUN = EVET", LOW_BATT_PROMPT_MS);
+    showBanner("LOW BATTERY: DIM SCREEN? TAP = YES", "BATERIA BAJA: BAJAR BRILLO? TOCA = SI", LOW_BATT_PROMPT_MS);
   }
 }
 
@@ -1105,7 +1109,7 @@ bool Gadget_Draws(Mode m)
 {
   return m == Mode::Clock || m == Mode::Radio || m == Mode::Weather || m == Mode::Aquarium || m == Mode::Snow || m == Mode::Timer ||
          m == Mode::Fire || m == Mode::Sea || m == Mode::Study || m == Mode::Wave || m == Mode::Lava ||
-         m == Mode::Hourglass || m == Mode::Settings || m == Mode::Tools || m == Mode::Play || m == Mode::App;
+         m == Mode::Cumple || m == Mode::Hourglass || m == Mode::Settings || m == Mode::Tools || m == Mode::Play || m == Mode::App;
 }
 
 void Gadget_Render(const DateTime &now)
@@ -1113,6 +1117,7 @@ void Gadget_Render(const DateTime &now)
   switch (state.mode) {
     case Mode::Clock: drawClock(now); break;
     case Mode::Radio: drawRadio(now); break;
+    case Mode::Cumple: Cumple_Draw(now); break;
     case Mode::Weather: drawWeather(); break;
     case Mode::Timer: drawTimer(); break;
     case Mode::Aquarium: {
@@ -1164,6 +1169,7 @@ static uint32_t frameMsBase(Mode m)
   switch (m) {
     case Mode::Clock: return theme::current() == theme::C64 ? 50 : ringing ? 150 : 500;
     case Mode::Radio: return 50;
+    case Mode::Cumple: return Cumple_Busy() ? 50 : 100;
     case Mode::Weather: return 60;
     case Mode::Aquarium: return 50;
     case Mode::Snow:
@@ -1333,6 +1339,8 @@ void Gadget_Gesture(Gesture g, int x, int y)
         Seaside_Hold();
       } else if (state.mode == Mode::Wave) {
         Wave_Hold();
+      } else if (state.mode == Mode::Cumple) {
+        Cumple_Hold();
       } else if (state.mode == Mode::Radio) {
         RadioFace_Hold(x, y);
       } else if (state.mode == Mode::Settings) {
@@ -1343,6 +1351,7 @@ void Gadget_Gesture(Gesture g, int x, int y)
       switch (state.mode) {
         case Mode::Clock: tapClock(x, y); break;
         case Mode::Radio: tapRadio(x, y); break;
+        case Mode::Cumple: Cumple_Tap(); break;
         case Mode::Weather:  // the next days for 12 s; a second tap goes back
           forecast_until = forecast_until && (int32_t)(millis() - forecast_until) < 0 ? 0 : millis() + 12000;
           break;

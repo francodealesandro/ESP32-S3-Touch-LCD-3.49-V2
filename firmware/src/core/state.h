@@ -1,3 +1,4 @@
+// regalo-donato: modificado (español rioplatense, página CUMPLE, valores por defecto de Argentina) respecto de phosphor v2.0.3
 #pragma once
 
 #include <Arduino.h>
@@ -7,7 +8,7 @@
 #define FW_VERSION "dev"
 #endif
 
-enum class Mode { Clock, Info, Message, Image, Aquarium, AquariumNight, Radio, Weather, Timer, Snow, Fire, Sea, Study, Wave, Lava, Hourglass, Settings, Tools, Play, App };
+enum class Mode { Clock, Info, Message, Image, Aquarium, AquariumNight, Radio, Weather, Timer, Snow, Fire, Sea, Study, Wave, Lava, Hourglass, Settings, Tools, Play, App, Cumple };  // regalo-donato: Cumple al final para no mover los bits de los avisos
 
 struct DeviceState {
   Mode mode = Mode::Clock;

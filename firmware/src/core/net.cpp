@@ -1,3 +1,4 @@
+// regalo-donato: modificado (español rioplatense, página CUMPLE, valores por defecto de Argentina) respecto de phosphor v2.0.3
 // Wi-Fi setup portal, mDNS name, NTP time and the HTTP API.
 //
 //   GET  /         control page (send text or an image from any browser)
@@ -42,7 +43,7 @@
 #define OTA_TOKEN ""  // no secrets.h: OTA and the admin endpoints stay disabled
 #endif
 
-#define TZ_ISTANBUL "<+03>-3"
+#define TZ_ISTANBUL "<-03>3"  // regalo-donato: Argentina (UTC-3); the name is kept from phosphor
 #define TIME_RESYNC_MS (6UL * 3600 * 1000)
 #define WIFI_RETRY_MS 30000
 
@@ -69,14 +70,14 @@ static String macSuffix()
 
 static String defaultName()
 {
-  return "phosphor-" + macSuffix();
+  return "donato";  // regalo-donato: fixed name, donato.local
 }
 
 static String apName()
 {
   String suffix = macSuffix();
   suffix.toUpperCase();
-  return "Phosphor-Setup-" + suffix;
+  return "Donato-Setup-" + suffix;
 }
 
 // Lowercase a-z, 0-9 and '-' only, as mDNS names need.
@@ -141,7 +142,7 @@ $('info').textContent=`${s.ip} · ${s.temp_c.toFixed(1)}° · ${Math.round(s.hum
 static void sendStatus()
 {
   char json[960];
-  static const char *MODE_NAMES[] = { "clock", "info", "message", "image", "aquarium", "aquarium-night", "radio", "weather", "timer", "snow", "fire", "sea", "study", "wave", "lava", "hourglass", "settings", "tools", "play", "app" };
+  static const char *MODE_NAMES[] = { "clock", "info", "message", "image", "aquarium", "aquarium-night", "radio", "weather", "timer", "snow", "fire", "sea", "study", "wave", "lava", "hourglass", "settings", "tools", "play", "app", "cumple" };
   const char *mode = MODE_NAMES[(int)state.mode];
   uint32_t uh0, uh1;
   UpdateCheck_Heap(uh0, uh1);
@@ -287,7 +288,7 @@ static void setupRoutes()
 
   // Any page by name (see MODE_NAMES); the board's own pages included.
   server.on("/page", HTTP_POST, []() {
-    static const char *NAMES[] = { "clock", "info", "message", "image", "aquarium", "aquarium-night", "radio", "weather", "timer", "snow", "fire", "sea", "study", "wave", "lava", "hourglass", "settings", "tools", "play", "app" };
+    static const char *NAMES[] = { "clock", "info", "message", "image", "aquarium", "aquarium-night", "radio", "weather", "timer", "snow", "fire", "sea", "study", "wave", "lava", "hourglass", "settings", "tools", "play", "app", "cumple" };
     String name = server.arg("name");
     for (int i = 0; i < (int)(sizeof(NAMES) / sizeof(NAMES[0])); i++) {
       if (name == NAMES[i]) {
@@ -464,8 +465,8 @@ void Net_Begin(bool force_portal)
 {
   prefs.begin("rlcd", false);
   state.name = prefs.getString("name", defaultName());
-  state.home = Mode::Clock;
-  state.mode = Mode::Clock;
+  state.home = Mode::Cumple;  // regalo-donato: arranca en la página CUMPLE
+  state.mode = Mode::Cumple;
   state.image = (uint8_t *)ps_calloc(1, board().frameBytes());
 
   WiFi.mode(WIFI_STA);
