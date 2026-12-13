@@ -9,6 +9,7 @@
 #include "src/core/net.h"
 #include "src/core/Audio.h"
 #include "src/core/Watchdog.h"
+#include "src/core/BootGuard.h"  // regalo-donato
 #include <Preferences.h>
 #ifndef BOARD_TOUCH349
 #error "Phosphor only supports the Waveshare ESP32-S3-Touch-LCD-3.49: build with -DBOARD_TOUCH349 (see build.sh)"
@@ -193,8 +194,11 @@ void setup()
 {
   Serial.begin(115200);
   delay(300);
+  BootGuard_Begin();  // regalo-donato: cuenta reinicios seguidos y decide el modo seguro (lo primero)
 
+  BootGuard_Stage("placa (board().begin: pantalla, tactil, ajustes, radio, clima)");
   board().begin();
+  BootGuard_Stage("placa lista");
   Preferences prefs;
   prefs.begin("rlcd", true);
   applyTheme(prefs.getBool("inverted", false));
@@ -202,17 +206,34 @@ void setup()
   syncClockFromBuild();
   readSensors();
 
-  board().showNotice("Phosphor", "Connecting to Wi-Fi...");
+  if (BootGuard_Safe()) {
+    char m[96];
+    snprintf(m, sizeof(m), "%s · %d reinicios seguidos", FW_ID, BootGuard_Fails());
+    board().showNotice("MODO SEGURO", m);
+    delay(2500);
+  }
+  board().showNotice("REGALO DE DONI", FW_ID "  ·  Conectando al Wi-Fi...");  // regalo-donato
+  BootGuard_Stage("Wi-Fi (Net_Begin: conectar o abrir el portal)");
   Net_Begin(false);
-  // Audio starts in its own task: if a codec ever hangs, the screen, HTTP API and OTA keep working.
-  xTaskCreatePinnedToCore(audioInitTask, "audio_init", 6144, nullptr, 3, nullptr, 0);
-  Serial.printf("firmware %s on %s, name %s, last reset: %s\n", FW_VERSION, board().model(), state.name.c_str(), Watchdog_ResetReason());
+  BootGuard_Stage("Wi-Fi listo");
+  if (BootGuard_Safe()) {  // regalo-donato: página del reloj, sin audio
+    state.mode = Mode::Clock;
+    state.home = Mode::Clock;
+    BootGuard_Stage("audio: MODO SEGURO, no se inicia");
+  } else {
+    // Audio starts in its own task: if a codec ever hangs, the screen, HTTP API and OTA keep working.
+    BootGuard_Stage("audio (tarea audio_init)");
+    xTaskCreatePinnedToCore(audioInitTask, "audio_init", 6144, nullptr, 3, nullptr, 0);
+  }
+  Serial.printf("firmware %s on %s, name %s, last reset: %s\n", FW_ID, board().model(), state.name.c_str(), Watchdog_ResetReason());
   Watchdog_Begin();  // after Wi-Fi setup, which may wait for someone at the portal
+  Serial.printf("[boot +%lu ms] arranque completo | pila del loop: libre minimo %u bytes | heap libre %u\n", (unsigned long)millis(), (unsigned)uxTaskGetStackHighWaterMark(nullptr), (unsigned)ESP.getFreeHeap());
 }
 
 void loop()
 {
   Watchdog_Feed();
+  BootGuard_Tick();
   Net_Loop();
   handleKey();
 

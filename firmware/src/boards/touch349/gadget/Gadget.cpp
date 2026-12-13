@@ -16,6 +16,7 @@
 #include "Forecast.h"
 #include "Hourglass.h"
 #include "Cumple.h"  // regalo-donato
+#include "../../../core/BootGuard.h"
 #include "Lava.h"
 #include "Motion.h"
 #include "Px.h"
@@ -69,6 +70,7 @@ static constexpr int PAGE_COUNT = sizeof(PAGES) / sizeof(PAGES[0]);
 static bool pageInRing(int i)
 {
   const PageInfo &p = PAGES[i];
+  if (BootGuard_Safe() && (p.mode == Mode::Cumple || p.mode == Mode::Radio)) return false;  // regalo-donato: en modo seguro la página CUMPLE no se muestra
   if ((p.mode == Mode::Play || p.mode == Mode::Tools) && Apps_Count(p.mode) == 0) return false;
   return !(p.can_hide && settings::pageHidden(p.key));
 }
@@ -936,9 +938,12 @@ static void drawTimer()
 
 void Gadget_Begin(uint16_t *canvas, I2cMasterBus *bus, void (*amp)(bool))
 {
+  BootGuard_Stage("gadget: arranca (assets, ajustes)");
   vfd::begin(canvas);
   assets::begin();
+  BootGuard_Stage("ajustes (settings::begin)");
   settings::begin();
+  BootGuard_Stage("ajustes listos");
   prefs.begin("gadget", false);
   px::begin();
   int old_theme = prefs.isKey("theme") ? prefs.getUChar("theme", 2) : -1;  // pre-1.1 scene colors, migrated once
@@ -948,12 +953,15 @@ void Gadget_Begin(uint16_t *canvas, I2cMasterBus *bus, void (*amp)(bool))
   alarm_h = prefs.getUChar("al_h", 7);
   alarm_m = prefs.getUChar("al_m", 30);
   egg_set_s = constrain(prefs.getUShort("egg", 600), 0, 99 * 60);
-  Radio_Begin(bus, amp);
-  Radio_SetVolume(prefs.getUChar("volume", 30));
-  int st = prefs.getUChar("st2", 6);
-  if (st < settings::stationCount()) {
-    Radio_Play(st);  // selects it; stop right away, the radio starts silent
-    Radio_Stop();
+  BootGuard_Stage(BootGuard_Safe() ? "radio: MODO SEGURO, no se inicia" : "radio (Radio_Begin)");
+  if (!BootGuard_Safe()) {
+    Radio_Begin(bus, amp);
+    Radio_SetVolume(prefs.getUChar("volume", 30));
+    int st = prefs.getUChar("st2", 0);
+    if (st < settings::stationCount()) {
+      Radio_Play(st);  // selects it; stop right away, the radio starts silent
+      Radio_Stop();
+    }
   }
   hints_seen = prefs.getUInt("hints2", 0);
   if (prefs.isKey("hints")) {  // before the Tools page the bits counted ring positions: carry them over by page
@@ -966,9 +974,16 @@ void Gadget_Begin(uint16_t *canvas, I2cMasterBus *bus, void (*amp)(bool))
     prefs.putUInt("hints2", hints_seen);
     prefs.remove("hints");
   }
-  Weather_Begin();
-  UpdateCheck_Begin([]() { return Radio_On(); });  // check only; waits while the radio plays
+  if (BootGuard_Safe()) {
+    BootGuard_Stage("clima y aviso de versión: MODO SEGURO, no se inician");
+  } else {
+    BootGuard_Stage("clima y aviso de versión");
+    Weather_Begin();
+    UpdateCheck_Begin([]() { return Radio_On(); });  // check only; waits while the radio plays
+  }
+  BootGuard_Stage("movimiento (Motion_Begin)");
   Motion_Begin(bus);
+  BootGuard_Stage("gadget: listo");
 }
 
 // Pages the auto page setting turns through: the ones that only show something.

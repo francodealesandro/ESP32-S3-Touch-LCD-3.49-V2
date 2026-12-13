@@ -19,3 +19,9 @@ class String : public std::string {
   int toInt() const { return atoi(c_str()); }
   unsigned length() const { return size(); }
 };
+// --- stubs para pruebas de BootGuard (no son parte del firmware) ---
+#include <stdarg.h>
+inline unsigned long &stub_millis() { static unsigned long m = 0; return m; }
+inline unsigned long millis() { return stub_millis(); }
+struct SerialStub { void begin(int) {} int printf(const char *f, ...) { va_list a; va_start(a, f); int n = vprintf(f, a); va_end(a); return n; } };
+static SerialStub Serial;

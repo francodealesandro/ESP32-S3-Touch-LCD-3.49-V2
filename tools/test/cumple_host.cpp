@@ -71,6 +71,33 @@ int main(int argc, char **argv)
     }
     return 0;
   }
+  if (modo == "acerca" && argc > 3) {  // cumple_host acerca <dir> "<id>": Acerca de (2 pantallas) y Ayuda, copia del layout de SettingsUi.cpp (drawLines)
+    const char *id = argv[3];
+    for (int t : { 0, 2 }) {
+      theme::set((theme::Id)t);
+      for (int pg = 0; pg < 2; pg++) {
+        vfd::clear();
+        std::string v = std::string("INSTALADA: ") + id;
+        const char *p0[4] = { "esp.fdealesandro.com.ar/donato", v.c_str(), "REINSTALA DESDE ESA PAGINA", "SE CONSERVAN WI-FI Y AJUSTES" };
+        const char *p1[4] = { "francodealesandro/", "ESP32-S3-Touch-LCD-3.49-V2", "BASADO EN PHOSPHOR, GPL-3.0:", "github.com/melihkoray/phosphor" };
+        const char **p = pg ? p1 : p0;
+        const char *title = pg ? "REPOSITORIO GITHUB" : "ACTUALIZAR", *corner = pg ? "2/2" : "1/2";
+        vfd::text(title, 226, 14, 2, vfd::HOT_INK);
+        vfd::text(corner, 626 - vfd::textWidth(corner, 2), 14, 2, vfd::DIM_INK);
+        for (int i = 0; i < 4; i++) vfd::text(p[i], 226, 46 + i * 28, 2, i == 0 ? vfd::LIT_INK : vfd::DIM_INK);
+        vfd::text("< DESLIZA: VOLVER", 226, 152, 2, t == 2 ? vfd::LIT_INK : vfd::DIM_INK);
+        vfd::rect(206, 0, 1, 172, vfd::GHOST);
+        const char *items[] = { "TEMA", "RELOJ", "UNIDADES", "IDIOMA", "ACERCA DE" };
+        for (int i = 0; i < 5; i++) vfd::text(items[i], 16, 24 + i * 30, 2, i == 4 ? vfd::HOT_INK : vfd::DIM_INK);
+        theme::decorate();
+        char pth[256]; snprintf(pth, sizeof pth, "%s/%s-acerca-%d.ppm", argv[2], NOMBRE[t], pg + 1);
+        FILE *f = fopen(pth, "wb"); fprintf(f, "P6\n%d %d\n255\n", vfd::W, vfd::H);
+        for (int i = 0; i < vfd::W * vfd::H; i++) { int r, g, b; rgb(canvas[i], r, g, b); fputc(r, f); fputc(g, f); fputc(b, f); }
+        fclose(f);
+      }
+    }
+    return 0;
+  }
   fprintf(stderr, "uso: cumple_host tabla|contraste|render <dir>\n");
   return 2;
 }

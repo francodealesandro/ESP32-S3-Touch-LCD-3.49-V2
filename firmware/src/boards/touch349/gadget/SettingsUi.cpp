@@ -83,8 +83,8 @@ static const HelpPage HELP_PAGES[] = {
     { "21: 10 HANDS, MOST WINS TAKES IT", "KNOCK ONCE: STAND, TWICE: HIT", "RUNNER: TOP JUMPS, BOTTOM DUCKS", "SWIPE SIDEWAYS: BACK TO TILES" },
     { "21: 10 MANOS, GANA EL MEJOR", "1 TOQUE: PLANTARSE, 2: CARTA", "CARRERA: ARRIBA SALTA, ABAJO AGACHA", "DESLIZA: VOLVER A LOS MOSAICOS" } },
   { "BUTTONS", "BOTONES",
-    { "BOOT: BRIGHTNESS", "HOLD BOOT 5 S: NEW WI-FI", "PWR: SCREEN ON/OFF", "WI-FI VIEW: HOLD = NEW WI-FI" },
-    { "BOOT: BRILLO", "BOOT 5 S: NUEVO WI-FI", "PWR: PANTALLA SI/NO", "WI-FI: MANTENE = NUEVA RED" } },
+    { "BOOT: BRIGHTNESS", "BOOT 3-5 S: OFF ON RELEASE", "BOOT 5 S: RESET WI-FI", "PWR: SCREEN, HOLD 3 S: OFF" },
+    { "BOOT: BRILLO", "BOOT 3-5 S, SOLTA: APAGAR", "BOOT 5 S: NUEVO WI-FI", "PWR: PANTALLA, 3 S: APAGAR" } },
 };
 static constexpr int HELP_COUNT = sizeof(HELP_PAGES) / sizeof(HELP_PAGES[0]);
 
@@ -508,7 +508,7 @@ void SettingsUi_Draw()
     char corner[8];
     snprintf(corner, sizeof(corner), "%d/2", about_page + 1);
     if (about_page == 0) {
-      String ver = *UpdateCheck_Newer() ? String(L("NEW VERSION: ", "VERSION NUEVA: ")) + UpdateCheck_Newer() : String(L("INSTALLED: ", "INSTALADA: ")) + FW_VERSION;
+      String ver = *UpdateCheck_Newer() ? String(L("NEW VERSION: ", "VERSION NUEVA: ")) + UpdateCheck_Newer() : String(L("INSTALLED: ", "INSTALADA: ")) + FW_ID;
       const char *p[4] = { "esp.fdealesandro.com.ar/donato", ver.c_str(), L("REINSTALL FROM THAT PAGE", "REINSTALA DESDE ESA PAGINA"),
                            L("WI-FI AND SETTINGS KEPT", "SE CONSERVAN WI-FI Y AJUSTES") };
       drawLines(L("UPDATE", "ACTUALIZAR"), p, 4, true, corner);
@@ -520,7 +520,7 @@ void SettingsUi_Draw()
   } else {
     drawValue();
   }
-  text(L("< SWIPE SIDEWAYS: BACK", "< DESLIZA: VOLVER"), PX0, 152, 2, DIM_INK);  // regalo-donato: Volver visible en todas las pantallas de ajustes
+  text(L("< SWIPE SIDEWAYS: BACK", "< DESLIZA: VOLVER"), PX0, 152, 2, theme::current() == theme::AMIGA ? LIT_INK : DIM_INK);  // en Amiga el DIM es azul oscuro sobre azul: ilegible  // regalo-donato: Volver visible en todas las pantallas de ajustes
   noClip();
   if (sel == WIFI && wifiConfirming()) {
     ClockFaces_Banner(L("HOLD AGAIN: FORGET WI-FI + SETUP", "MANTENE DE NUEVO: OLVIDAR WI-FI"));

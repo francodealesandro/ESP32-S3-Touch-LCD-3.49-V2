@@ -26,6 +26,7 @@
 #include <Preferences.h>
 #include <esp_mac.h>
 #include "net.h"
+#include "BootGuard.h"  // regalo-donato
 #include "Board.h"
 #include "Assets.h"
 #include "Audio.h"
@@ -70,14 +71,14 @@ static String macSuffix()
 
 static String defaultName()
 {
-  return "donato";  // regalo-donato: fixed name, donato.local
+  return "regalo-de-doni";  // regalo-donato: nombre fijo, regalo-de-doni.local
 }
 
 static String apName()
 {
   String suffix = macSuffix();
   suffix.toUpperCase();
-  return "Donato-Setup-" + suffix;
+  return "Regalo-de-Doni-" + suffix;
 }
 
 // Lowercase a-z, 0-9 and '-' only, as mDNS names need.
@@ -113,7 +114,7 @@ static void setTimeout()
 
 static const char CONTROL_PAGE[] PROGMEM = R"HTML(<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Phosphor</title>
+<title>REGALO DE DONI</title>
 <style>
 body{font:16px/1.5 -apple-system,system-ui,sans-serif;max-width:460px;margin:24px auto;padding:0 16px;color:#1d1c1a;background:#f4f2ec}
 h1{font-size:20px;margin:0 0 4px}small{color:#6b6860}
@@ -123,7 +124,7 @@ button{font:inherit;padding:8px 14px;border:0;border-radius:6px;background:#1d1c
 #msg{min-height:1.5em;color:#6b6860}
 a{color:#1d1c1a}
 </style></head><body>
-<h1 id="name">Phosphor</h1><small id="info"></small>
+<h1 id="name">REGALO DE DONI</h1><small id="info"></small>
 <section><b>Send text</b>
 <input type="text" id="title" placeholder="Title (optional)" style="margin-top:8px">
 <textarea id="text" rows="4" placeholder="What should the screen say?" style="margin-top:8px"></textarea>
@@ -152,11 +153,11 @@ static void sendStatus()
   snprintf(knock, sizeof(knock), ",\"knock_n\":%lu,\"knock_peak\":%.3f", (unsigned long)Motion_KnockCount(), Motion_KnockPeak());
 #endif
   snprintf(json, sizeof(json),
-           "{\"name\":\"%s\",\"fw\":\"%s\",\"ip\":\"%s\",\"rssi\":%d,\"mode\":\"%s\","
+           "{\"name\":\"%s\",\"fw\":\"%s\",\"build\":\"%s\",\"ip\":\"%s\",\"rssi\":%d,\"mode\":\"%s\","
            "\"temp_c\":%.2f,\"humidity\":%.1f,\"battery_v\":%.2f,\"uptime_s\":%lu,"
            "\"heap_free\":%u,\"psram_free\":%u,\"update\":\"%s\",\"update_heap\":[%u,%u],\"update_code\":%d,"
            "\"model\":\"%s\",\"width\":%d,\"height\":%d,\"format\":\"%s\",\"speaker\":%s,\"volume\":%d,\"inverted\":%s,\"display\":%d,\"brightness\":%d,\"dim\":%d,\"reset\":\"%s\",\"board_rev\":\"%s\"%s}",
-           state.name.c_str(), FW_VERSION, Net_Ip().c_str(), Net_Rssi(), mode,
+           state.name.c_str(), FW_VERSION, FW_BUILD, Net_Ip().c_str(), Net_Rssi(), mode,
            isnan(state.temp_c) ? 0.0 : state.temp_c, isnan(state.humi) ? 0.0 : state.humi, state.batt_v,
            (unsigned long)(millis() / 1000), (unsigned)ESP.getFreeHeap(), (unsigned)ESP.getFreePsram(), UpdateCheck_Newer(), (unsigned)uh0, (unsigned)uh1, UpdateCheck_Code(),
            board().model(), board().width(), board().height(), board().frameFormat(),
@@ -438,7 +439,7 @@ static void startServices()
 {
   MDNS.begin(state.name.c_str());
   MDNS.addService("http", "tcp", 80);
-  MDNS.addServiceTxt("http", "tcp", "device", "phosphor");
+  MDNS.addServiceTxt("http", "tcp", "device", "regalo-de-doni");
   configTzTime(prefs.getString("tz", TZ_ISTANBUL).c_str(), "pool.ntp.org", "time.google.com");
   setupRoutes();
   server.begin();
@@ -479,7 +480,7 @@ void Net_Begin(bool force_portal)
   }
   WiFiManagerParameter name_param("name", "Device name (e.g. desk)", state.name.c_str(), 31);
   wm.addParameter(&name_param);
-  wm.setTitle("Setup");
+  wm.setTitle("REGALO DE DONI");  // regalo-donato
   wm.setHostname(state.name.c_str());
   wm.setConnectTimeout(20);
   // Never configured: keep the portal open until someone sets it up.
@@ -496,6 +497,7 @@ void Net_Begin(bool force_portal)
   while (!connected && wm.getConfigPortalActive()) {  // ends on a save, a timeout, or when Improv got us online
     wm.process();
     Improv_Poll();
+    BootGuard_Tick();  // regalo-donato: esperar en el portal también cuenta como arranque estable
     if (Net_Connected() && !Improv_Busy()) {
       wm.stopConfigPortal();
       break;

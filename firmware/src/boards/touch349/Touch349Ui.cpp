@@ -153,7 +153,7 @@ static void drawInfoPage(const DateTime &now)
     snprintf(text, sizeof(text), "%s", L("not connected", "sin conexión"));
   }
   row("Wi-Fi", text);
-  row(L("Firmware", "Software"), FW_VERSION);
+  row(L("Firmware", "Software"), FW_ID);
   snprintf(text, sizeof(text), "ESP32-S3 rev %d, %lu MHz", ESP.getChipRevision(), (unsigned long)ESP.getCpuFreqMHz());
   row(L("Chip", "Chip"), text);
   snprintf(text, sizeof(text), "%04d-%02d-%02d %02d:%02d:%02d", now.year, now.month, now.day, now.hour, now.minute, now.second);
@@ -365,7 +365,7 @@ void Touch349Board::showSetup(const char *ap_name)
   u8g2->setFont(u8g2_font_helvR10_te);
   u8g2->drawUTF8(MARGIN, y, L("2. On the page that opens: Configure WiFi, pick your network, enter its password", "2. En la página que se abre: Configure WiFi, elegí tu red y poné la clave"));
   y += 20;
-  u8g2->drawUTF8(MARGIN, y, L("3. Device name, e.g. desk (then open desk.local/settings)", "3. Nombre del equipo, ej. donato (después donato.local/settings)"));
+  u8g2->drawUTF8(MARGIN, y, L("3. Device name, e.g. regalo-de-doni", "3. Nombre del equipo, ej. regalo-de-doni"));  // regalo-donato: corto, para no pisar el QR
   y += 20;
   u8g2->drawUTF8(MARGIN, y, "4. Save");
 

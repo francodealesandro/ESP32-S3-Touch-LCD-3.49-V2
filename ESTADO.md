@@ -1,6 +1,6 @@
 # ESTADO: regalo-donato (leer esto primero si se perdió el contexto)
 
-Actualizado: 2026-12-12 15:40 ART, por legion·regalo-donato (Sonnet, implementación; el diseño de abajo sigue vigente).
+Actualizado: 2026-12-12 ~18:00 ART, por legion·regalo-donato. Versión actual: **v1.0.2** (ver README, sección «Versión instalable»). Rama de trabajo: `feat/donato-v1.0.2` (el PR #1 ya está mergeado a main).
 Festejo: **hoy 12/12, 19:00 ART**. Prioridad: una versión Custom instalable desde el navegador antes de las 18:00.
 
 ## Autorizaciones y límites (al 12/12)
@@ -67,7 +67,7 @@ Pantalla 640x172, usando el kit `vfd::` (así sale en los 4 looks: VFD, C64, Ami
 ### 4. Ajustes por defecto para Argentina
 Idioma español, ciudad Buenos Aires (solo para clima y zona horaria; no es la dirección de nadie), zona
 `America/Argentina/Buenos_Aires` (UTC−3, sin horario de verano), reloj 24 h, °C, nombre del equipo `donato`,
-red de configuración `Donato-Setup-XXXX`. Las radios por defecto se dejan como vienen (fase 2: radios argentinas verificadas).
+red de configuración `Regalo-de-Doni-XXXX`. Las radios por defecto se dejan como vienen (fase 2: radios argentinas verificadas).
 
 ### 5. "Acerca de" y atribución (GPL-3.0)
 - Ajustes > Acerca de: `REGALO PARA DONATO · <ver>` / `BASADO EN PHOSPHOR DE MELIH KORAY` /
@@ -101,7 +101,7 @@ web/_headers                          CSP estricta como docs/SITIO.md de esp32-s
 1. `tools/build-donato.sh` + compilar phosphor sin cambios (valida el toolchain). ← en curso
 2. Español: `settings::es()`, textos, días/meses, mapa de acentos.
 3. Página CUMPLE + `Donato.h` con los mensajes.
-4. Defaults Argentina, nombre `donato`, aviso de versión apuntando a nuestro sitio, "Acerca de".
+4. Defaults Argentina, nombre `regalo-de-doni`, aviso de versión apuntando a nuestro sitio, "Acerca de".
 5. Compilar limpio, `assets.bin`, sha256.
 6. `web/` con los dos manifiestos, original verificado con attestation, página en español.
 7. README en español. Push de `feat/donato-base`, PR (sin merge). Pasar a Jarvis commit + sha256; a Vision la carpeta `web/`.
@@ -109,7 +109,7 @@ web/_headers                          CSP estricta como docs/SITIO.md de esp32-s
 
 ## Lo hecho
 - [x] Rama `feat/donato-base` desde phosphor v2.0.3 con el brief integrado; toolchain en /tmp.
-- [x] Español (`settings::es()`, `L(en, es)`), tildes en fuentes retro, defaults Argentina, nombre `donato`.
+- [x] Español (`settings::es()`, `L(en, es)`), tildes en fuentes retro, defaults Argentina, nombre `regalo-de-doni`.
 - [x] Página CUMPLE (`Cumple.cpp`, textos en `Donato.h`); queda 2.ª en el anillo (después del reloj, no 1.ª: los ajustes asumen que el índice 0 es el reloj) y es la que se ve al arrancar.
 - [x] Acerca de + atribución; aviso de versión apunta a esp.fdealesandro.com.ar/donato; página web de ajustes en español.
 - [x] Compila limpio (v1.0.0, 46 % de la app). `tools/build-site-donato.sh` arma `web/donato/` (Custom + original verificado, esp-web-tools 10.5.2 autoalojado). README en español.

@@ -1,10 +1,16 @@
+// regalo-donato: lista de emisoras por defecto de esta versión (la de phosphor, con los géneros 80s/synth/90s/chill/jazz/turco, está en
+// docs/README-phosphor-original.md y en el historial de git). Orden de los botones de la página de radio: LOFI primero, luego Argentina.
 #pragma once
-// Internet radio stations, by genre (design/retro/stations.json, verified 2026-11-19: HTTP 200, MP3 or AAC; most
-// send ICY titles). Genre order is the order of the preset buttons on the radio page; pressing a genre again steps
-// through its stations.
+// Internet radio stations, by genre. Genre order is the order of the preset buttons on the radio page; pressing a genre again
+// steps through its stations.
 
 // These are only the defaults: the list people actually hear lives in the settings file (Settings.h) and is edited
-// from the settings page.
+// from the settings page (también se pueden volver a agregar los géneros de phosphor desde ahí).
+//
+// Fuente de las emisoras argentinas: radio-browser.info (https://www.radio-browser.info/search?countrycode=AR&order=clickcount&reverse=true&hidebroken=true),
+// consultadas por API el 2026-12-12, todas con lastcheckok=1; probadas con curl el 2026-12-12 (HTTP 200, audio de verdad, códec por la
+// cabecera de trama). Las de streamtheworld se guardan con http:// (la redirección también termina en http:80: no hace falta TLS, como
+// las emisoras turcas de phosphor). Sin claves ni tokens en ninguna URL. Detalle de la prueba: docs/RADIO.md.
 
 struct DefaultStation {
   uint8_t genre;
@@ -13,58 +19,31 @@ struct DefaultStation {
 };
 
 struct DefaultGroup {
-  const char *key;
-  const char *name;
+  const char *key;   // en el botón (hasta 6 letras; acá hasta 6)
+  const char *name;  // arriba del nombre de la emisora (hasta 16)
 };
 
-static const DefaultGroup DEFAULT_GROUPS[] = { { "80S", "80s" },    { "SYNTH", "Synthwave" }, { "90S", "90s" },
-                                               { "CHILL", "Chillout" }, { "LOFI", "Lo-fi" },  { "JAZZ", "Jazz" },
-                                               { "TR90", "Turkish 90s" } };
+static const DefaultGroup DEFAULT_GROUPS[] = { { "LOFI", "Lo-fi" },    { "DISNEY", "Radio Disney" }, { "LA100", "La 100" },
+                                               { "MITRE", "Mitre AM 790" }, { "URBANA", "Urbana Play" }, { "CRISTO", "Cristiana" } };
 static constexpr int DEFAULT_GROUP_COUNT = sizeof(DEFAULT_GROUPS) / sizeof(DEFAULT_GROUPS[0]);
-static constexpr int DEFAULT_STATION = 6;  // Nightride FM
+static constexpr int DEFAULT_STATION = 0;  // LOFI 24/7
 
 static const DefaultStation DEFAULT_STATIONS[] = {
-  { 0, "HEART 80S", "http://media-ssl.musicradio.com/Heart80sMP3" },  // mp3 128 kbps
-  { 0, "SOMA UNDER 80S", "http://ice1.somafm.com/u80s-128-mp3" },  // mp3 128 kbps
-  { 0, "80S80S WEB", "http://streams.80s80s.de/web/mp3-128" },  // mp3 128 kbps
-  { 0, "0N 80S", "http://0n-80s.radionetz.de/0n-80s.mp3" },  // mp3 128 kbps
-  { 0, "80S80S WAVE", "http://streams.80s80s.de/wave/mp3-128" },  // mp3 128 kbps
-  { 0, "FLUX 80S", "http://streams.fluxfm.de/80er/mp3-128/streams.fluxfm.de/" },  // mp3 128 kbps
-  { 1, "NIGHTRIDE FM", "http://stream.nightride.fm/nightride.mp3" },  // mp3 320 kbps
-  { 1, "FREKVENCI NITE", "http://stream.frekvenci.com/nightdrive" },  // mp3 128 kbps
-  { 1, "NEON DRIVE FM", "https://engine.sleradiogroup.com/stream/neon-drive" },  // mp3 128 kbps
-  { 1, "SOMA VAPORWAVE", "http://ice1.somafm.com/vaporwaves-128-mp3" },  // mp3 128 kbps
-  { 1, "SOMA SYNPHAERA", "http://ice1.somafm.com/synphaera-128-mp3" },  // mp3 128 kbps
-  { 1, "SOMA POPTRON", "http://ice1.somafm.com/poptron-128-mp3" },  // mp3 128 kbps
-  { 2, "HEART 90S", "http://media-ssl.musicradio.com/Heart90sMP3" },  // mp3 128 kbps
-  { 2, "0N 90S", "http://0n-90s.radionetz.de/0n-90s.mp3" },  // mp3 128 kbps
-  { 2, "90S90S WEB", "http://streams.90s90s.de/pop/mp3-128" },  // mp3 128 kbps
-  { 2, "90S90S DANCE", "http://streams.90s90s.de/dance/mp3-128" },  // mp3 128 kbps
-  { 2, "SUNSHINE 90ER", "http://stream.sunshine-live.de/90er/mp3-128/stream.sunshine-live.de" },  // mp3 128 kbps
-  { 2, "ILOVE THE 90S", "http://streams.ilovemusic.de/iloveradio24.mp3" },  // mp3 192 kbps
-  { 3, "GROOVE SALAD", "http://ice1.somafm.com/groovesalad-128-mp3" },  // mp3 128 kbps
-  { 3, "DRONE ZONE", "http://ice1.somafm.com/dronezone-128-mp3" },  // mp3 128 kbps
-  { 3, "0N CHILLOUT", "http://0n-chillout.radionetz.de/0n-chillout.mp3" },  // mp3 128 kbps
-  { 3, "SOMA LUSH", "http://ice1.somafm.com/lush-128-mp3" },  // mp3 128 kbps
-  { 3, "FLUX CHILLOUT", "http://streams.fluxfm.de/chillout/mp3-128/streams.fluxfm.de/" },  // mp3 128 kbps
-  { 3, "ANTENNE CHILL", "http://mp3channels.webradio.antenne.de/chillout" },  // mp3 128 kbps
-  { 4, "LOFI 24/7", "http://usa9.fastcast4u.com/proxy/jamz?mp=/1" },  // mp3 128 kbps
-  { 4, "FLUX CHILLHOP", "https://streams.fluxfm.de/Chillhop/mp3-128/streams.fluxfm.de/" },  // mp3 128 kbps
-  { 4, "SOMA FLUID", "http://ice1.somafm.com/fluid-128-mp3" },  // mp3 128 kbps
-  { 4, "LOFI HIPHOP", "http://stream.zeno.fm/f3wvbbqmdg8uv" },  // mp3 128 kbps
-  { 4, "CHILLHOP TUNES", "http://stream.zeno.fm/fyn8eh3h5f8uv" },  // mp3 128 kbps
-  { 4, "FLUX LOFI", "http://streams.fluxfm.de/lofi/mp3-128/streams.fluxfm.de/" },  // mp3 128 kbps
-  { 5, "SWISS JAZZ", "http://stream.srg-ssr.ch/m/rsj/mp3_128" },  // mp3 128 kbps
-  { 5, "0N JAZZ", "http://0n-jazz.radionetz.de/0n-jazz.mp3" },  // mp3 128 kbps
-  { 5, "SOMA SONIC UNI", "http://ice1.somafm.com/sonicuniverse-128-mp3" },  // mp3 128 kbps
-  { 5, "0N SMOOTH JAZZ", "http://0n-smoothjazz.radionetz.de/0n-smoothjazz.mp3" },  // mp3 128 kbps
-  { 5, "FLUX JAZZ", "http://streams.fluxfm.de/jazzschwarz/mp3-128/streams.fluxfm.de/" },  // mp3 128 kbps
-  { 5, "JAZZ RADIO FR", "http://jazzradio.ice.infomaniak.ch/jazzradio-high.mp3" },  // mp3 192 kbps
-  { 6, "90LAR RADYO", "http://37.247.98.8/stream/166/" },  // mp3 128 kbps
-  { 6, "RADYO 90", "http://live.radyo.in/9054/stream" },  // mp3 128 kbps
-  { 6, "POP 90 TR", "http://playerservices.streamtheworld.com/api/livestream-redirect/POP90128AAC.aac" },  // aac 128 kbps
-  { 6, "JOY TURK", "http://playerservices.streamtheworld.com/api/livestream-redirect/JOY_TURK_ITUNES.mp3" },  // mp3 128 kbps
-  { 6, "RETRO TURK", "http://playerservices.streamtheworld.com/api/livestream-redirect/RETROTURK_SC" },  // mp3 64 kbps
-  { 6, "RADYO VIVA", "http://edge1.radyotvonline.net/shoutcast/play/radyoviva" },  // aac 128 kbps
+  { 0, "LOFI 24/7", "http://usa9.fastcast4u.com/proxy/jamz?mp=/1" },  // mp3 128 kbps
+  { 0, "FLUX CHILLHOP", "https://streams.fluxfm.de/Chillhop/mp3-128/streams.fluxfm.de/" },  // mp3 128 kbps
+  { 0, "SOMA FLUID", "http://ice1.somafm.com/fluid-128-mp3" },  // mp3 128 kbps
+  { 0, "LOFI HIPHOP", "http://stream.zeno.fm/f3wvbbqmdg8uv" },  // mp3 128 kbps
+  { 0, "CHILLHOP TUNES", "http://stream.zeno.fm/fyn8eh3h5f8uv" },  // mp3 128 kbps
+  { 0, "FLUX LOFI", "http://streams.fluxfm.de/lofi/mp3-128/streams.fluxfm.de/" },  // mp3 128 kbps
+  // Radio Disney Argentina 94.3 FM (radio-browser: AAC+ 128; el mp3 es la variante principal). Redirige a un servidor :80.
+  { 1, "DISNEY 94.3", "http://playerservices.streamtheworld.com/api/livestream-redirect/DISNEY_ARG_BA.mp3" },  // mp3 128 kbps
+  // La 100, 99.9 FM, Grupo Clarín. Es la más escuchada de Argentina en radio-browser (174 clics).
+  { 2, "LA 100 99.9", "http://playerservices.streamtheworld.com/api/livestream-redirect/FM999_56.mp3" },  // mp3 96 kbps
+  // Radio Mitre AM 790 (noticias). AAC+ (HE-AAC): ESP32-audioI2S trae el decodificador SBR/PS activado.
+  { 3, "MITRE AM 790", "http://playerservices.streamtheworld.com/api/livestream-redirect/AM790_56AAC.aac" },  // aac+ 64 kbps
+  // Urbana Play 104.3: solo existe como HLS (audio AAC en segmentos .ts de 2 s, sin video), sin tokens. Necesita PSRAM (la placa la tiene).
+  { 4, "URBANA PLAY", "http://live-ar1.cdnrad.com/hls/radio-285/live.m3u8" },  // hls aac
+  // Radio Cristiana FM 88.3 (evangelio, gospel; radio-browser: bible,cristiana,evangelio,gospel). Directa, sin redirecciones.
+  { 5, "CRISTIANA 88.3", "http://rr5100.globalhost1.com/8540/stream" },  // mp3 128 kbps
 };
 static constexpr int DEFAULT_STATION_COUNT = sizeof(DEFAULT_STATIONS) / sizeof(DEFAULT_STATIONS[0]);
